@@ -11,7 +11,7 @@ obj/
 *.sln.docstates
 packages/
 .nuget/
-
+.idea/
 # Vue.js
 node_modules/
 dist/
