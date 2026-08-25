@@ -1,13 +1,13 @@
-using ToDo.Application.Services;
 using ToDo.Domain.Entities;
+using ToDo.Application.Repositories;
 
-namespace ToDo.Infrastructure.Services;
+namespace ToDo.Infrastructure.Repositories;
 
-public class ToDoService : IToDoService
+public class ToDoRepository : IToDoRepository
 {
     public Task<IEnumerable<ToDoItem>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        IEnumerable<ToDoItem> empty = new List<ToDoItem>
+        IEnumerable<ToDoItem> todos = new List<ToDoItem>
         {
             new ToDoItem
             {
@@ -35,6 +35,6 @@ public class ToDoService : IToDoService
                 Title = "Sample Todo 5"
             }
         };
-        return Task.FromResult(empty);
+        return Task.FromResult(todos);
     }
 }
