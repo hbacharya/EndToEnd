@@ -1,11 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import TodoList from './components/TodoList.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div style="max-width:900px;margin:24px auto;">
+    <h1>ToDo UI</h1>
+    <TodoList />
+  </div>
 </template>
 
 <style scoped></style>
