@@ -42,6 +42,7 @@ Authentication: OAuth 2.0, OpenID Connect
 - Coding conventions, backend and frontend: `ai/coding-standards.md`
 - Testing requirements and test folder layout: `ai/testing-standards.md`
 - Full security standards (auth, logging, containers, messaging): `ai/security-standards.md`
+- Deployment, infrastructure, and CI/CD standards: `ai/deployment-standards.md`
 
 ---
 
