@@ -7,9 +7,13 @@
 - Avoid magic strings.
 - Avoid magic numbers.
 
-## ASP.NET Core
+## Backend (ASP.NET Core)
+<!-- Applies to both apps/api and apps/worker. -->
 
-- Use vertical slice architecture within the Application layer.
+- Use vertical slice architecture within the Application layer: group each feature's
+  command/query, handler, validator, and response together (e.g. `Application/Features/<Name>/`)
+  instead of by technical type. This is internal organization only — it does not change
+  the layer boundaries defined in architecture-standards.md.
 - Use FluentValidation.
 - Use async APIs.
 

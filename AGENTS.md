@@ -1,6 +1,54 @@
-# Agent Instructions
-@ai/agents.md
-@ai/architecture-standards.md
-@ai/coding-standards.md
-@ai/testing-standards.md
-@ai/security-standards.md
+# AI Engineering Guidance
+
+## Project Purpose
+
+This repository is a learning project intended to simulate an enterprise-grade software platform.
+
+The application domain is a Todo Management System.
+
+The focus is on modern software engineering practices and agentic coding.
+
+---
+
+## Technology Stack
+
+Frontend: Vue 3, TypeScript
+Backend: ASP.NET Core, EF Core, SQLite
+Infrastructure: Docker, Kubernetes, ArgoCD, Terraform
+Observability: OpenTelemetry, Grafana, OpenSearch
+Messaging: Kafka
+Caching: Redis
+Testing: xUnit, Playwright
+Authentication: OAuth 2.0, OpenID Connect
+
+---
+
+## Non-Negotiable Rules
+<!-- Apply on every task, regardless of scope. Full detail is in the files referenced below. -->
+
+- Never hardcode credentials, connection strings, or environment-specific URLs.
+- Domain layer must have zero dependencies on frameworks (EF Core, ASP.NET, Kafka, Redis) or on Application/Infrastructure code.
+- Application layer must depend only on interfaces it defines, never directly on Infrastructure, API, or Worker code.
+- Every API endpoint must return standard ProblemDetails for errors; never leak stack traces or internal exception details.
+- Validate all user input; never build SQL via string concatenation.
+- Every Dockerfile must support immutable image builds for "Build Once, Deploy Many".
+
+---
+
+## Detailed Standards
+<!-- Consult the file relevant to the current task. -->
+
+- Architecture layers, dependency rules, per-app scope: `ai/architecture-standards.md`
+- Coding conventions, backend and frontend: `ai/coding-standards.md`
+- Testing requirements and test folder layout: `ai/testing-standards.md`
+- Full security standards (auth, logging, containers, messaging): `ai/security-standards.md`
+
+---
+
+## Documentation Requirements
+
+Every major feature should include:
+
+- Architecture update
+- ADR if required
+- Mermaid diagram when applicable
