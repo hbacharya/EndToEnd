@@ -1,0 +1,55 @@
+---
+- name: Check if Helm is already installed
+  stat:
+    path: /usr/local/bin/helm
+  register: helm_binary
+
+- name: Install Helm
+  shell: curl -sfL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+  become: true
+  when: not helm_binary.stat.exists
+
+- name: Add the official Argo Helm repository
+  command: helm repo add argo https://argoproj.github.io/argo-helm
+  become: true
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+  register: repo_add
+  failed_when: repo_add.rc != 0 and 'already exists' not in repo_add.stderr
+  changed_when: "'already exists' not in repo_add.stderr"
+
+- name: Update Helm repositories
+  command: helm repo update
+  become: true
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+  changed_when: false
+
+- name: Copy ArgoCD QA values onto the control-plane node
+  copy:
+    src: "{{ playbook_dir }}/../helm/argocd/values-qa.yaml"
+    dest: /tmp/argocd-values-qa.yaml
+    mode: "0644"
+  become: true
+
+- name: Install or upgrade ArgoCD via Helm
+  command: >
+    helm upgrade --install argocd argo/argo-cd
+    --namespace argocd --create-namespace
+    -f /tmp/argocd-values-qa.yaml
+  become: true
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+  register: helm_install
+  changed_when: "'has been upgraded' in helm_install.stdout or 'has been installed' in helm_install.stdout"
+
+- name: Wait for all ArgoCD pods to become Ready
+  # --field-selector excludes completed one-shot Helm hook Job pods (e.g.
+  # argocd-redis-secret-init), which finish and exit rather than staying
+  # Ready, and would otherwise make this wait fail regardless of the
+  # actual long-running pods' health.
+  command: >
+    k3s kubectl -n argocd wait --for=condition=Ready pods --all
+    --field-selector=status.phase!=Succeeded --timeout=180s
+  become: true
+  changed_when: false

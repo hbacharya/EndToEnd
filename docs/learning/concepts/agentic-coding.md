@@ -44,7 +44,7 @@ human to re-explain project conventions every session.
 
 **`ai/prompts/*.md`** - reusable prompt templates for repeated tasks (e.g.
 `create-adr.md`, which defined the ADR structure used for
-`docs/adr/ADR-002-qa-golden-image-source.md`). This is a documented
+[`docs/adr/ADR-002-qa-golden-image-source.md`](../../adr/ADR-002-qa-golden-image-source.md)). This is a documented
 *workflow* living in the repo as a file, not tribal knowledge someone has to
 remember or retype.
 

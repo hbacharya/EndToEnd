@@ -14,6 +14,7 @@ there").
 | --- | --- | --- |
 | [001](001-qa-machine-setup.md) | Claude Code | QA k3s cluster VMs provisioned via Terraform + Hyper-V. |
 | [002](002-adr-workflow-and-branching-strategy.md) | Claude Code | Fixed ADR-001 to cover branching + build-once-deploy-many; split promotion into a new pending ADR-003; formalized the ADR change/supersede workflow; added navigable indexes across `docs/`. |
+| [003](003-qa-ansible-k3s-argocd.md) | Claude Code | Confirmed k3s and the Ansible control-node setup; bootstrapped the k3s cluster and ArgoCD via Ansible + Helm; a follow-on documentation review pass added 5 ADRs, split the Ansible runbooks three ways, converted cross-references repo-wide to real links, and added new concept/cheatsheet docs. |
 
 Add a row here whenever a new session note is added, in the same change.
 
@@ -29,7 +30,7 @@ Add a row here whenever a new session note is added, in the same change.
 ## Format
 
 - Filename: `NNN-short-kebab-case-slug.md`, three-digit sequential prefix
-  (`001-`, `002-`, ...) — never reused or renumbered, matching `docs/adr/`'s
+  (`001-`, `002-`, ...) — never reused or renumbered, matching [`docs/adr/`](../adr/)'s
   `ADR-00X` numbering.
 - Header: a small `Date` / `Tool` table (`Tool` being which agentic coding
   tool ran the session: Claude Code, Copilot, Codex, etc.), followed by a
@@ -46,13 +47,13 @@ Add a row here whenever a new session note is added, in the same change.
   `Retrospective` (Went well / To improve next time). Not every section is
   required every time — omit what doesn't apply rather than padding it.
 - Link out rather than duplicate: point to the ADR for a decision's full
-  rationale, to `docs/learning/` for a concept explained in depth, to
-  `docs/roadmap/backlog.md` for tracked follow-up work. The session note
+  rationale, to [`docs/learning/`](../learning/) for a concept explained in depth, to
+  [`docs/roadmap/backlog.md`](../roadmap/backlog.md) for tracked follow-up work. The session note
   itself stays a short index over all of that.
 
 ## Relationship to ADRs
 
 A session note is never a substitute for an ADR. If a session produces an
 architecture/process decision worth remembering independent of *how* it was
-reached, that decision belongs in an ADR (`docs/adr/`) — the session note
+reached, that decision belongs in an ADR ([`docs/adr/`](../adr/)) — the session note
 links to it rather than repeating its Decision/Consequences.

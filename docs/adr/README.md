@@ -12,6 +12,11 @@ write a new ADR instead of rewriting an old one; the old one stays as history.
 | [ADR-001](ADR-001-repository-and-branching-strategy.md) | Repository and Branching Strategy | Accepted |
 | [ADR-002](ADR-002-qa-golden-image-source.md) | QA Golden Image Source | Accepted |
 | [ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md) | Deployment Promotion via a Separate GitOps Repository | Pending |
+| [ADR-004](ADR-004-qa-kubernetes-distribution-k3s.md) | QA Kubernetes Distribution (k3s, Not kubeadm) | Accepted |
+| [ADR-005](ADR-005-k3s-traefik-servicelb-disabled.md) | Disable k3s's Bundled Traefik and ServiceLB | Accepted |
+| [ADR-006](ADR-006-ansible-control-node-and-tooling-placement.md) | Ansible Control Node and Cluster-Admin Tooling Placement | Accepted |
+| [ADR-007](ADR-007-ansible-ssh-auth-via-agent.md) | SSH Authentication for Ansible (ssh-agent, Reusing the Existing Key) | Accepted |
+| [ADR-008](ADR-008-argocd-qa-sizing-and-disabled-components.md) | ArgoCD QA Resource Sizing and Disabled Components | Accepted |
 
 Add a row here whenever a new ADR is added, and update the Status column whenever an
 ADR's status changes (e.g. to `Superseded by ADR-00X`) — in the same change, not as a
@@ -43,7 +48,7 @@ follow-up.
 
 ## Cross-referencing from other docs
 
-Living docs (`ai/*.md`, `AGENTS.md`) that describe *current* practice should link to the
+Living docs (`ai/*.md`, [`AGENTS.md`](../../AGENTS.md)) that describe *current* practice should link to the
 ADR that decided it rather than re-explaining the rationale inline — one source of truth
 for "why", and a short "what" in the living doc. The risk is drift: if an ADR is
 superseded and the living docs that link to it aren't updated in the same change, the

@@ -2,16 +2,16 @@
 
 ## Context
 
-ADR-001 establishes a single-trunk branching model for application source: the
+[ADR-001](ADR-001-repository-and-branching-strategy.md) establishes a single-trunk branching model for application source: the
 container image is built exactly once, on every merge to `develop`, and that same image
 is meant to be promoted unchanged to QA and then LIVE ("build once, deploy many").
 
-That still leaves a question ADR-001 deliberately did not answer: where does the record
+That still leaves a question [ADR-001](ADR-001-repository-and-branching-strategy.md) deliberately did not answer: where does the record
 of "which image tag is currently deployed to QA" and "which image tag is currently
 deployed to LIVE" live, and how does it get updated? Storing that in the app repo causes
 CI to commit on every merge, which either pollutes `develop`'s history (if colocated on
 the trunk) or forces a long-lived environment-branch model with its own drift risks
-(the alternative ADR-001 rejected). We also need ArgoCD to watch deployment state that's
+(the alternative [ADR-001](ADR-001-repository-and-branching-strategy.md) rejected). We also need ArgoCD to watch deployment state that's
 decoupled from app-source commit history, and we need concurrent promotions (two
 `develop` merges finishing CI around the same time) to converge correctly instead of
 racing.
@@ -23,7 +23,7 @@ racing.
   `Application` manifests that point at them. Only CI/automation writes to it — no
   human feature development happens there.
 - On every merge to `develop` in the app repo, CI builds and pushes the image once
-  (as decided in ADR-001), then commits the new tag into `qa/values.yaml` in the
+  (as decided in [ADR-001](ADR-001-repository-and-branching-strategy.md)), then commits the new tag into `qa/values.yaml` in the
   gitops repo. ArgoCD watches the gitops repo and auto-syncs QA from it.
 - Promotion to LIVE is a manual-approval job that copies the already-verified QA tag
   into `live/values.yaml` in the gitops repo, including provisioning the EKS cluster
@@ -42,7 +42,7 @@ racing.
 ## Alternatives Considered
 
 - Keep deployment state in the app repo (either on the single trunk or on long-lived
-  environment branches) — rejected in ADR-001 for coupling deployment-state churn to
+  environment branches) — rejected in [ADR-001](ADR-001-repository-and-branching-strategy.md) for coupling deployment-state churn to
   app-source history.
 - Argo CD Image Updater (ArgoCD watches the container registry directly and updates the
   running image without an explicit git commit) — worth reconsidering later for QA
@@ -57,7 +57,7 @@ Positive:
 - The app repo's history stays clean — only human commits, no CI noise.
 - Deployment promotion is independently auditable in its own repo, separate from
   feature development.
-- The app repo can safely stay a single trunk (ADR-001) with no source-drift risk.
+- The app repo can safely stay a single trunk ([ADR-001](ADR-001-repository-and-branching-strategy.md)) with no source-drift risk.
 
 Negative:
 

@@ -1,0 +1,5 @@
+---
+- name: Bootstrap ArgoCD onto the k3s cluster
+  hosts: control_plane
+  roles:
+    - argocd_bootstrap

@@ -1,0 +1,44 @@
+# ArgoCD Helm values for the QA lab cluster. Trimmed down for a
+# resource-constrained single-worker k3s lab; LIVE (EKS) gets its own
+# values-live.yaml with more generous sizing once that environment exists.
+
+# No SSO/OIDC configured yet (tracked in docs/roadmap/backlog.md under
+# "Authentication & authorization") - Dex is unused until then.
+dex:
+  enabled: false
+
+# No notification integrations (Slack, email, etc.) configured yet.
+notifications:
+  enabled: false
+
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+
+server:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi

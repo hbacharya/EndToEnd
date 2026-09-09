@@ -1,8 +1,8 @@
 # Terraform concepts
 
 Notes from building `infrastructure/terraform/environments/qa` (the QA k3s
-VMs - see `ai/deployment-standards.md` for where this fits in the bigger
-picture, and `docs/runbooks/qa-terraform.md` for the operational how-to).
+VMs - see [`ai/deployment-standards.md`](../../../ai/deployment-standards.md) for where this fits in the bigger
+picture, and [`docs/runbooks/qa-terraform.md`](../../runbooks/qa-terraform.md) for the operational how-to).
 
 ---
 

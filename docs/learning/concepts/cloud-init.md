@@ -1,9 +1,9 @@
 # cloud-init concepts
 
 Notes from building the QA k3s VMs - see
-`docs/learning/concepts/case-study-azure-datasource.md` for a real bug this
+[`case-study-azure-datasource.md`](case-study-azure-datasource.md) for a real bug this
 surfaced (worth reading once you understand the basics below), and
-`docs/runbooks/qa-terraform.md` for the operational how-to.
+[`docs/runbooks/qa-terraform.md`](../../runbooks/qa-terraform.md) for the operational how-to.
 
 ---
 

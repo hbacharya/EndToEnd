@@ -1,8 +1,8 @@
 # Hyper-V concepts
 
 Notes from building the QA k3s VMs on local Hyper-V - see
-`docs/learning/concepts/terraform.md` for how these get provisioned, and
-`docs/runbooks/qa-terraform.md` for the operational how-to.
+[`terraform.md`](terraform.md) for how these get provisioned, and
+[`docs/runbooks/qa-terraform.md`](../../runbooks/qa-terraform.md) for the operational how-to.
 
 ---
 

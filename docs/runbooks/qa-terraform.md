@@ -71,7 +71,7 @@ earlier version of this pipeline used the Azure-flavored cloud image and
 required WSL2 to patch a cloud-init restriction it carried - since replaced
 with Ubuntu's generic, cloud-provider-agnostic image, which doesn't have
 that restriction at all. See "Known gotchas" below and
-`docs/learning/concepts/case-study-azure-datasource.md` for the full story.)
+[`docs/learning/concepts/case-study-azure-datasource.md`](../learning/concepts/case-study-azure-datasource.md) for the full story.)
 
 ## Every session: set credentials
 
@@ -206,7 +206,7 @@ folder manually if you want a fully clean slate.
      against a metadata service that isn't there) and why the IP/hostname/SSH
      key never applied, regardless of the Joliet fix. Found by using 7-Zip to
      browse the golden VHDX's ext4 filesystem read-only (no VM boot needed) -
-     see `docs/learning/concepts/case-study-azure-datasource.md` for the full
+     see [`docs/learning/concepts/case-study-azure-datasource.md`](../learning/concepts/case-study-azure-datasource.md) for the full
      diagnostic story. **First fix:** patched the restriction via WSL2
      (mounting the image's ext4 filesystem read-write - 7-Zip can only read
      it) to add a higher-priority override file. That worked, but meant

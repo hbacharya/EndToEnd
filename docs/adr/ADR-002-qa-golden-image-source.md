@@ -32,7 +32,7 @@ small standalone binary, not the full QEMU emulator suite).
   image carries no cloud-provider-specific restriction to begin with, and
   (b) it avoids repeat exposure if Canonical changes the Azure image's
   cloud-init tuning again in a future release. See
-  `docs/learning/concepts/case-study-azure-datasource.md` for the full
+  [`docs/learning/concepts/case-study-azure-datasource.md`](../learning/concepts/case-study-azure-datasource.md) for the full
   diagnostic story.
 - **Packer with the `hyperv-iso` builder** - the more common professional
   approach for building golden images (drives the real Ubuntu installer ISO
@@ -63,7 +63,7 @@ Negative:
   Hyper-V-native format, and `qemu-img`'s VHDX output is itself flagged as
   an NTFS sparse file, requiring the same "materialize a plain copy before
   `Resize-VHD`" workaround we needed for the original Azure VHD (see
-  `docs/runbooks/qa-terraform.md`, "Known gotchas").
+  [`docs/runbooks/qa-terraform.md`](../runbooks/qa-terraform.md#known-gotchas-hit-while-building-this), "Known gotchas").
 
 ## Status
 

@@ -1,0 +1,32 @@
+---
+- name: Update apt package cache
+  apt:
+    update_cache: true
+    cache_valid_time: 3600
+  become: true
+
+- name: Upgrade all packages to the latest version
+  apt:
+    upgrade: dist
+  become: true
+
+- name: Install base packages required by k3s and general operations
+  apt:
+    name:
+      - curl
+      - ca-certificates
+    state: present
+  become: true
+
+- name: Ensure chrony (NTP time sync) is installed
+  apt:
+    name: chrony
+    state: present
+  become: true
+
+- name: Ensure chrony is enabled and running
+  systemd:
+    name: chrony
+    enabled: true
+    state: started
+  become: true

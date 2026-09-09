@@ -1,8 +1,8 @@
 # Consolidated Backlog
 
-One merged, de-duplicated backlog pulled from `intitial-prompt.md`,
-`from-claude.md`, `from-copilot.md`, `from-gemini.md`, `devops-setup-ideas.md`,
-and `status.md` - those files are left as-is (historical record of how the
+One merged, de-duplicated backlog pulled from [`intitial-prompt.md`](intitial-prompt.md),
+[`from-claude.md`](from-claude.md), [`from-copilot.md`](from-copilot.md), [`from-gemini.md`](from-gemini.md), [`devops-setup-ideas.md`](devops-setup-ideas.md),
+and [`status.md`](status.md) - those files are left as-is (historical record of how the
 plan evolved across different AI harnesses); **this file is the one to work
 from going forward.**
 
@@ -11,8 +11,8 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 ---
 
 ## Repository & process foundation
-- [x] Repository structure, `AGENTS.md`, `ai/*.md` standards docs
-- [x] ADR structure and process (`docs/adr/`)
+- [x] Repository structure, [`AGENTS.md`](../../AGENTS.md), `ai/*.md` standards docs
+- [x] ADR structure and process ([`docs/adr/`](../adr/))
 - [ ] Branch strategy defined
 - [ ] Versioning strategy defined
 
@@ -79,8 +79,12 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [x] Terraform provisioning for QA VMs (`infrastructure/terraform/environments/qa`) -
       control-plane + worker, golden image pipeline, cloud-init - **done this
       session**
-- [ ] Ansible: k3s install on both nodes
-- [ ] Ansible: ArgoCD bootstrap
+- [x] Ansible: k3s install on both nodes - control-plane + worker joined,
+      Traefik and ServiceLB disabled at install (ingress-nginx and MetalLB
+      planned separately) - **done this session**
+- [x] Ansible: ArgoCD bootstrap - installed via Helm (`argo/argo-cd` chart,
+      QA-trimmed resource values, Dex/notifications disabled), all pods
+      healthy - **done this session**
 - [ ] Ingress controller (NGINX/Traefik) for local routing
 - [ ] Decide Helm vs. Kustomize (standards already say Helm-only - apply
       consistently)
@@ -89,7 +93,10 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Namespaces, resource limits/requests
 - [ ] API Gateway routing strategy
 - [ ] cert-manager for TLS (self-signed ClusterIssuer per deployment standards)
-- [ ] Service mesh (Linkerd) - stretch, once everything else is stable
+- [ ] Service mesh (Linkerd or Istio) - stretch, once everything else is
+      stable and there are enough services for mesh features (mTLS, traffic
+      shaping, mesh-level observability) to actually pay off; not needed for
+      today's 2-service (`todo-api`, `todo-worker`) scale
 
 ## GitOps (ArgoCD)
 - [ ] Install ArgoCD (QA, then LIVE)
@@ -140,7 +147,7 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       once built; delete `C:\HyperV\qa\golden\` and re-`apply` to rebuild
       against whatever Ubuntu publishes at that time, so nodes aren't running
       an increasingly-stale base image. See the "OS patching" discussion in
-      `docs/learning/` for the two patching models (in-place via Ansible vs.
+      [`docs/learning/`](../learning/) for the two patching models (in-place via Ansible vs.
       image-refresh) - this is the image-refresh half.
 - [ ] **Standing principle: every tool/dependency in the stack gets updated
       on its own maintenance cycle, not just at initial setup** - Kafka,

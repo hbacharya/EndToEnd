@@ -1,0 +1,18 @@
+---
+- name: Check if k3s agent is already installed
+  stat:
+    path: /usr/local/bin/k3s
+  register: k3s_binary
+
+- name: Install k3s in agent mode and join the control-plane
+  shell: |
+    curl -sfL https://get.k3s.io | K3S_URL="https://{{ hostvars[groups['control_plane'][0]]['ansible_host'] }}:6443" K3S_TOKEN="{{ hostvars[groups['control_plane'][0]]['k3s_node_token'] }}" sh -
+  become: true
+  when: not k3s_binary.stat.exists
+
+- name: Ensure k3s-agent service is enabled and running
+  systemd:
+    name: k3s-agent
+    enabled: true
+    state: started
+  become: true

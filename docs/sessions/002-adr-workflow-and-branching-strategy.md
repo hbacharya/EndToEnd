@@ -15,21 +15,21 @@ changed going forward.
   decision. Went through two iterations in-session as the branching model
   itself was reconsidered (see Key decisions) — acceptable because nothing
   had been built against the earlier draft yet.
-- Added `docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md`, status
+- Added [`docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md`](../adr/ADR-003-deployment-promotion-via-gitops-repo.md), status
   **Pending** — the deployment-promotion mechanism, deliberately split out
   from ADR-001 since it's a separate decision blocked on infrastructure not
   built yet.
-- Added `docs/adr/README.md` documenting ADR status values and the
+- Added [`docs/adr/README.md`](../adr/README.md) documenting ADR status values and the
   supersede-don't-rewrite workflow.
-- Added `docs/sessions/README.md` for the same reason, for this folder.
-- Updated `ai/deployment-standards.md`'s CI/CD Flow and Folder Map sections
+- Added [`docs/sessions/README.md`](README.md) for the same reason, for this folder.
+- Updated [`ai/deployment-standards.md`](../../ai/deployment-standards.md)'s CI/CD Flow and Folder Map sections
   to match the final decision and to link to both ADRs instead of
   re-describing their rationale inline.
-- Added linked index tables to `docs/adr/README.md`, `docs/sessions/README.md`,
-  and (as an already-existing index) `docs/learning/README.md`, each with a
+- Added linked index tables to [`docs/adr/README.md`](../adr/README.md), [`docs/sessions/README.md`](README.md),
+  and (as an already-existing index) [`docs/learning/README.md`](../learning/README.md), each with a
   reminder to add a row in the same change that adds a new file — GitHub
   renders a folder's `README.md` as its landing page, so this doubles as
-  real navigation. Added `docs/roadmap/README.md` (didn't exist) with the
+  real navigation. Added [`docs/roadmap/README.md`](../roadmap/README.md) (didn't exist) with the
   same pattern for its 6 files.
 - Made session notes tool-agnostic: added a `Tool` field/column
   (Claude Code, Copilot, Codex, ...) into both existing session files and
@@ -46,7 +46,7 @@ changed going forward.
   commits to the same branch history used for human feature work.
 - **Deployment-promotion state lives outside the app repo.** Which image tag
   is currently deployed per environment is tracked in a separate, future
-  `todo-gitops` repository (ADR-003), not as a file change in this repo —
+  `todo-gitops` repository ([ADR-003](../adr/ADR-003-deployment-promotion-via-gitops-repo.md)), not as a file change in this repo —
   this is the standard GitOps pattern (Argo CD's own docs recommend it) and
   avoids CI committing on every merge to whatever branch holds app source.
 - **Concurrent-promotion race, handled up front rather than deferred.** Two
@@ -67,7 +67,7 @@ changed going forward.
   change; no automated staleness check exists yet (not justified at this
   repo's size).
 
-## Follow-ups (see ADR-003's own ToDo list for the full detail)
+## Follow-ups (see [ADR-003's own ToDo list](../adr/ADR-003-deployment-promotion-via-gitops-repo.md#todo-before-this-can-move-to-accepted) for the full detail)
 
 - Create the `todo-gitops` repository and its `qa/values.yaml` /
   `live/values.yaml` / ArgoCD `Application` manifests.
