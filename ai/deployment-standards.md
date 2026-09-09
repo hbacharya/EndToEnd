@@ -35,10 +35,21 @@ LIVE:
 
 ## CI/CD Flow
 
-- Feature branches merge into `develop` via PR.
-- A merge to `develop` triggers CI: build, test, build the container image, push it, then auto-deploy to QA by bumping the image tag in QA's Helm values (ArgoCD auto-syncs from there).
-- LIVE deployment is manual and separate from the QA pipeline: triggered on demand, gated by an explicit approval step, and includes provisioning the EKS cluster first if it isn't already running. It deploys the exact image already verified in QA — LIVE never triggers its own image build.
-- Keep images on github images
+- Single trunk branch, `develop`. See
+  `docs/adr/ADR-001-repository-and-branching-strategy.md` for the full rationale.
+- Feature branches merge into `develop` via PR. CI (build + unit tests) runs on the
+  feature branch PR and again on `develop` after merge.
+- The `develop` merge is also the only place the container image is built: build, test,
+  build the image, push it, tagged with the commit SHA/build id.
+- Promotion to QA and LIVE is deployment *state* (which tag is currently deployed per
+  environment), tracked outside this repo in a separate gitops repository, not as a
+  branch merge here. See `docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md` —
+  **status: Pending**, not yet implemented. Until that repo and its CI jobs exist,
+  promotion to QA/LIVE is manual.
+- LIVE deployment additionally includes provisioning the EKS cluster first if it isn't
+  already running (LIVE is temporary/on-demand), and is gated by an explicit manual
+  approval step. LIVE never triggers its own image build.
+- Keep images on GitHub Container Registry (ghcr.io).
 
 ## Folder Map
 
@@ -46,5 +57,6 @@ LIVE:
 - `infrastructure/terraform/modules` — reusable modules (Hyper-V VM, EKS cluster).
 - `infrastructure/ansible` — playbooks/roles for QA VM configuration (k3s install, ArgoCD bootstrap).
 - `infrastructure/helm/todo-{api,ui,worker}` — one Helm chart per app, with `values-qa.yaml` / `values-live.yaml`.
-- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests.
+- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests. Once ADR-003 is implemented, these point at the separate gitops repo rather than this repo's Helm values.
 - `infrastructure/kubernetes` — raw manifests for cluster-level prerequisites not owned by an ArgoCD-managed Helm release, if any arise.
+- `todo-gitops` (separate repository, not yet created — see ADR-003) — per-environment Helm values (`qa/values.yaml`, `live/values.yaml`) and the ArgoCD Application manifests that consume them; written to only by CI/automation.

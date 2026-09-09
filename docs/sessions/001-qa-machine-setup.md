@@ -1,6 +1,9 @@
-# Session 01: QA Machine Setup
+# Session 001: QA Machine Setup
 
-**Date:** 2026-09-09
+| Date | Tool |
+| :--- | :--- |
+| 2026-09-09 | Claude Code |
+
 **Goal:** Provision the QA k3s cluster's VMs (control-plane + worker) via
 Terraform against local Hyper-V - Phase 1 of `ai/deployment-standards.md`.
 

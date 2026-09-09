@@ -43,6 +43,9 @@ A one-line summary of each - open the file for the full explanation.
   a working checklist for running an effective agentic session, distilled
   from feedback on this project's first one.
 
+Add an entry to the relevant index above whenever a new note is added, in the same
+change.
+
 ## Related, elsewhere in the repo
 
 - `docs/adr/` - the actual decisions made and why (more formal, less
