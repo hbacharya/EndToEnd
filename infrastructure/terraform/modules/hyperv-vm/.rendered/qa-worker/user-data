@@ -1,0 +1,19 @@
+#cloud-config
+hostname: qa-worker
+manage_etc_hosts: true
+ssh_pwauth: false
+
+users:
+  - name: ubuntu
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCcSpWTeVPIL+9CGAHFJDETeZrefBqJJ9pSYJlnj4hZ8wZlXPegGJVCqkpJ+8BykNoRrpWRDTbPqtQiyE6kENBFhHD4nnBjsDmE9DIoZ2TWU1EE2kchQ9az7+RK+azfTVt8nfIfcHP3813yawsRGwPVfKZGx364TaldTaJhhfOKrTTXyVt16zgDMgTTdwwhhmY8Ri8H6c08np4LCNmaF9G4CDXsaJ+DBew/lbmL4CgI4dJ9wiPJGlfUiEaONoHwBovm6ug5RWodvyY+3JrL7rVFODFww8uBbXDbta/stXKldkpIBaXdpFKFZOY8ejd6mhtmi98XXg7mBY1I5M20hoWmfxKSQW08Ub274Cz+QxmjZgqRaHqgqYAsfSKiGlL+pWMEGew1axN+X3EAbTZ/aCt6GTISlpr69fZCjj6hDuaPq4Qft1q0y9np0YWVDY8hnjqUQRW3kKvxjr9AcRc128LNLFMb/IPd7oD3EHyAy2dHk/Lm+DLfYfLDi9n7/7vZj7pxUuAU5YNhwAleB2PY2d40HnzMFw2yEGkyE2Z/NgUCU7RpLE2sviD/swsvRDe+TOKVIzPysizu5dytIY4rfH3Kbd5nL/EPxi8Y+oPda8DtlDFRDqFuan75+v5+rWTi3W4P/dUyGPXO3xNHnHXRTQdmtl0YIvZdvsWhql7V2QzmaQ== hbach@dell-i9
+
+package_update: true
+
+growpart:
+  mode: auto
+  devices: ['/']

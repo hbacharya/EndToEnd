@@ -18,7 +18,7 @@ npm warn EBADENGINE   current: { node: 'v25.6.1', npm: '11.19.0' }
 npm warn EBADENGINE }
 npm warn EBADENGINE Unsupported engine {
 npm warn EBADENGINE   package: 'which@7.0.0',
-npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   required: { npm: '>= 10', node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
 npm warn EBADENGINE   current: { node: 'v25.6.1', npm: '11.19.0' }
 npm warn EBADENGINE }
 npm warn EBADENGINE Unsupported engine {

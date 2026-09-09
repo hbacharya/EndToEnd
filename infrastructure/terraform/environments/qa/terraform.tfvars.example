@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars (git-ignored) and fill in real values,
+# or skip the file entirely and use environment variables instead:
+#   $env:TF_VAR_hyperv_user = "..."
+#   $env:TF_VAR_hyperv_password = "..."
+# Either way, these credentials must never be committed - see
+# ai/security-standards.md ("No secrets, connection strings, or API keys in
+# source control").
+
+hyperv_user     = "YOUR_WINDOWS_ADMIN_USERNAME"
+hyperv_password = "YOUR_WINDOWS_ADMIN_PASSWORD"

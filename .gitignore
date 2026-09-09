@@ -33,5 +33,6 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
-.tfvars
-.tfvars.json
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
