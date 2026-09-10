@@ -1,0 +1,16 @@
+# Backed by qa-lab-ca-issuer (infrastructure/helm/cert-manager-config), the
+# same stable CA imported into Windows' trust store - not a fresh
+# per-certificate self-signed root.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-server-cert
+  namespace: argocd
+spec:
+  dnsNames:
+    - {{ .Values.host }}
+  secretName: {{ .Values.tlsSecretName }}
+  issuerRef:
+    name: {{ .Values.clusterIssuer }}
+    kind: ClusterIssuer
+    group: cert-manager.io

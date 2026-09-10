@@ -1,0 +1,10 @@
+apiVersion: v2
+name: metallb-config
+description: >
+  MetalLB IPAddressPool and L2Advertisement for the QA lab cluster. Not
+  MetalLB itself (installed separately from the upstream metallb/metallb
+  chart) - these are the cluster resources that tell MetalLB which
+  addresses it's allowed to hand out, which have no equivalent upstream
+  chart to install them from.
+type: application
+version: 0.1.0

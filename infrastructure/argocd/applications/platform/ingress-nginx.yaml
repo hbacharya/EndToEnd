@@ -1,0 +1,36 @@
+# Sync-wave 1: no CRD dependency on MetalLB, but the controller Service is
+# type: LoadBalancer, which stays <pending> until MetalLB's controller can
+# fulfill it - placed in the same wave as metallb-config so a fresh apply
+# settles in one pass rather than a visible pending state. The
+# metallb.io/address-pool annotation is optional with only one
+# IPAddressPool in the cluster (MetalLB auto-assigns from the sole pool)
+# but is set explicitly so the dependency isn't implicit.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress-nginx
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: https://kubernetes.github.io/ingress-nginx
+    chart: ingress-nginx
+    targetRevision: 4.15.1
+    helm:
+      values: |
+        controller:
+          service:
+            type: LoadBalancer
+            annotations:
+              metallb.io/address-pool: qa-lab-pool
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ingress-nginx
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

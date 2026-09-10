@@ -1,0 +1,15 @@
+---
+- name: Copy the App-of-Apps root Application onto the control-plane node
+  copy:
+    src: "{{ playbook_dir }}/../argocd/root-app.yaml"
+    dest: /tmp/argocd-root-app.yaml
+    mode: "0644"
+  become: true
+
+- name: Apply the root Application (one-time seed; ArgoCD owns everything from here)
+  command: k3s kubectl apply -f /tmp/argocd-root-app.yaml
+  become: true
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+  register: apply_result
+  changed_when: "'unchanged' not in apply_result.stdout"

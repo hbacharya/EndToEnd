@@ -21,6 +21,7 @@ versa.
 | 2 | [QA Ansible Control Node Setup](qa-ansible.md) | The shared prerequisite for every QA Ansible playbook - WSL2, SSH key, `ssh-agent` |
 | 3 | [QA k3s Cluster via Ansible](qa-k3s.md) | Bootstrapping k3s onto those VMs |
 | 4 | [QA ArgoCD Bootstrap via Ansible](qa-argocd.md) | Installing ArgoCD onto the cluster |
+| 5 | [QA Platform Ingress](qa-platform-ingress.md) | App-of-Apps root, MetalLB, cert-manager, ingress-nginx, ArgoCD's own UI ingress |
 
 ### LIVE
 

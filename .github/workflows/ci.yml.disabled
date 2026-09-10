@@ -1,1 +1,10 @@
+# Disabled: this file has no `on:`/`jobs:` yet, which GitHub Actions
+# treats as an invalid workflow and emails about on every push - hence the
+# `.disabled` suffix, which stops GitHub from scanning it at all (only
+# `.github/workflows/*.yml`/`*.yaml` files, flat, are recognized).
+#
+# Re-enable by filling in real content (build/test/build-image/push, per
+# ai/deployment-standards.md's CI/CD Flow section) and renaming back to
+# `ci.yml`.
+
 name: CI

@@ -1,0 +1,28 @@
+# Sync-wave 1: the self-signed CA and ClusterIssuer, from the local chart
+# at infrastructure/helm/cert-manager-config (see that chart's Chart.yaml
+# for why this isn't part of the cert-manager.yaml Application above).
+# Depends on cert-manager.yaml (wave 0) having reached Healthy first, since
+# these CRs' CRDs are installed by that chart.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager-config
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:hbacharya/EndToEnd.git
+    targetRevision: main
+    path: infrastructure/helm/cert-manager-config
+    helm:
+      valueFiles:
+        - values-qa.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

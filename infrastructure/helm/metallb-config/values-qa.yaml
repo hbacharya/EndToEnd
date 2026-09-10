@@ -1,0 +1,14 @@
+# MetalLB address pool for the QA lab cluster.
+#
+# 192.168.1.201/.202 are the qa-control-plane/qa-worker static IPs
+# (infrastructure/terraform/environments/qa/variables.tf), and the router's
+# DHCP pool is 192.168.1.105-200 (same file). This range sits just above
+# both, outside either - but it's only known-safe relative to *this
+# project's* reservations. Confirm nothing else on your LAN already holds
+# an IP in this range before applying (a static printer, another VM host,
+# etc.) - Terraform/Ansible have no visibility into devices they didn't
+# provision.
+addressPool:
+  name: qa-lab-pool
+  addresses:
+    - 192.168.1.210-192.168.1.220

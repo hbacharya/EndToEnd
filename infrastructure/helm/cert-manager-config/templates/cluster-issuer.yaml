@@ -1,0 +1,11 @@
+# A ClusterIssuer's `ca.secretName` resolves in cert-manager's cluster
+# resource namespace, which defaults to `cert-manager` - so this only
+# works because ca-certificate.yaml's Certificate/Secret also live in
+# `cert-manager`, not because of anything declared here.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ .Values.clusterIssuerName }}
+spec:
+  ca:
+    secretName: {{ .Values.caName }}-secret

@@ -1,0 +1,3 @@
+host: argocd-qa.local
+clusterIssuer: qa-lab-ca-issuer
+tlsSecretName: argocd-qa.local-tls

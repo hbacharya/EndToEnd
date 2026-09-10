@@ -13,7 +13,12 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 ## Repository & process foundation
 - [x] Repository structure, [`AGENTS.md`](../../AGENTS.md), `ai/*.md` standards docs
 - [x] ADR structure and process ([`docs/adr/`](../adr/))
-- [ ] Branch strategy defined
+- [x] Branch strategy defined - [`ADR-001`](../adr/ADR-001-repository-and-branching-strategy.md)
+      (single trunk, `main`). ADR-001 originally named the trunk `develop`,
+      never actually created in the repo (only `main` ever existed) - a
+      naming slip, not a real decision (the decision that mattered was
+      "single trunk", not its label), so corrected in place this session
+      rather than superseded via a new ADR.
 - [ ] Versioning strategy defined
 
 ## AI & agentic development
@@ -85,22 +90,31 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [x] Ansible: ArgoCD bootstrap - installed via Helm (`argo/argo-cd` chart,
       QA-trimmed resource values, Dex/notifications disabled), all pods
       healthy - **done this session**
-- [ ] Ingress controller (NGINX/Traefik) for local routing
+- [x] Ingress controller for local routing - ingress-nginx, exposed via
+      MetalLB (`LoadBalancer`), all as ArgoCD Applications - **done this
+      session**
+- [x] MetalLB for `LoadBalancer`-type Service IPs (QA) - **done this
+      session**
 - [ ] Decide Helm vs. Kustomize (standards already say Helm-only - apply
       consistently)
 
 ## Kubernetes platform (general)
 - [ ] Namespaces, resource limits/requests
 - [ ] API Gateway routing strategy
-- [ ] cert-manager for TLS (self-signed ClusterIssuer per deployment standards)
+- [x] cert-manager for TLS (self-signed `ClusterIssuer` per deployment
+      standards) - **done this session, QA**
 - [ ] Service mesh (Linkerd or Istio) - stretch, once everything else is
       stable and there are enough services for mesh features (mTLS, traffic
       shaping, mesh-level observability) to actually pay off; not needed for
       today's 2-service (`todo-api`, `todo-worker`) scale
 
 ## GitOps (ArgoCD)
-- [ ] Install ArgoCD (QA, then LIVE)
-- [ ] App-of-apps / application manifests
+- [x] Install ArgoCD (QA) - **done session 003**; LIVE still pending
+      (EKS is temporary/on-demand - see `ai/deployment-standards.md`'s
+      "Environments" section)
+- [x] App-of-apps / application manifests (QA) - root `Application` +
+      `platform`/`workloads` split - **done this session**; `workloads/`
+      still empty until Kafka/Redis/OpenSearch/the apps are ready
 - [ ] Auto-deploy to QA on CI completion
 - [ ] Gated manual approval for LIVE promotion
 
@@ -158,7 +172,14 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       tooling specifically pinned today: `taliesins/hyperv`,
       `hashicorp/archive`/`local`/`null` provider versions in
       `environments/qa/versions.tf`, the Terraform CLI version, and
-      `qemu-img` (pinned in `qemu_img_url`).
+      `qemu-img` (pinned in `qemu_img_url`). Also now: `metallb` (0.16.1),
+      `cert-manager` (1.21.1), and `ingress-nginx` (4.15.1) chart versions
+      pinned via `targetRevision` in their ArgoCD `Application` manifests
+      (`infrastructure/argocd/applications/platform/`) - **added this
+      session**. The `argo/argo-cd` chart itself is still installed
+      unpinned (`helm upgrade --install argocd argo/argo-cd`, no
+      `--version`) - an existing gap from session 003, not introduced this
+      session, but worth closing along with these for consistency.
 
 ## Todo application features (sample domain)
 - [ ] Create / update / delete / complete Todo

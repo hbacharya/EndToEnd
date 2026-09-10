@@ -1,1 +1,10 @@
+# Disabled: this file has no `on:`/`jobs:` yet, which GitHub Actions
+# treats as an invalid workflow and emails about on every push - hence the
+# `.disabled` suffix, which stops GitHub from scanning it at all (only
+# `.github/workflows/*.yml`/`*.yaml` files, flat, are recognized).
+#
+# Re-enable by filling in real content once the promotion mechanism is
+# actually built (see docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md,
+# status Pending) and renaming back to `deploy.yml`.
+
 name: Deploy

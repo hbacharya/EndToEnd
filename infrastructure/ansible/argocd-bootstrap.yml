@@ -1,5 +1,6 @@
 ---
-- name: Bootstrap ArgoCD onto the k3s cluster
+- name: Bootstrap ArgoCD and seed the App-of-Apps root Application
   hosts: control_plane
   roles:
     - argocd_bootstrap
+    - argocd_apps_bootstrap

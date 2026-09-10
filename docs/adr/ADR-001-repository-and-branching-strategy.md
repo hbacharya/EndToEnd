@@ -14,17 +14,17 @@ Frontend, backend, infrastructure-as-code (Helm chart templates, Terraform, Argo
 Application definitions), and docs live in one repository so they can be reviewed and
 versioned together.
 
-**2. Single trunk branch: `develop`.**
-There are no long-lived per-environment branches (`qa`/`main` are not branches in this
-repo). `develop` is the only long-lived branch and is always the integration point for
-finished work.
+**2. Single trunk branch: `main`.**
+There are no long-lived per-environment branches (no separate `qa` branch, and no
+long-lived production branch distinct from the trunk itself). `main` is the only
+long-lived branch and is always the integration point for finished work.
 
 **3. Feature branches.**
-Each unit of work is developed on a short-lived feature branch cut from `develop`,
-merged back into `develop` via PR, then deleted.
+Each unit of work is developed on a short-lived feature branch cut from `main`,
+merged back into `main` via PR, then deleted.
 
 **4. Build once, deploy many.**
-The container image is built and pushed **exactly once**, on every merge into `develop`,
+The container image is built and pushed **exactly once**, on every merge into `main`,
 tagged with the commit SHA/build id. That same image is later promoted to QA and LIVE
 unchanged.
 
@@ -36,12 +36,16 @@ source code — it does not live as a branch or a file change in this repository
 ## Alternatives Considered
 
 - **Three long-lived environment branches** (`develop`, `qa`, `main`), promoting by
-  merging `develop → qa → main`. Initially adopted, then superseded by this ADR: it made
-  promotion a visible git action, but it: (a) risks app-source drift between branches if
-  a hotfix is ever applied directly to `qa`/`main` without being back-merged into
-  `develop`; and (b) couples deployment-state churn (a tag-bump commit on every merge) to
-  the same branch history used for human feature development, which is exactly the
-  friction this ADR avoids by keeping deployment state out of this repo entirely
+  merging `develop → qa → main`. Considered, then rejected in favor of keeping a single
+  branch, `main` (note: this alternative's `main` was one of three separate
+  environment branches; it's unrelated to `main` as the single trunk branch named in
+  the Decision above — the two just happen to share a name). Initially adopted, then
+  superseded by this ADR: it made promotion a visible git action, but it: (a) risks
+  app-source drift between branches if a hotfix is ever applied directly to `qa`/`main`
+  without being back-merged into `develop`; and (b) couples deployment-state churn (a
+  tag-bump commit on every merge) to the same branch history used for human feature
+  development, which is exactly the friction this ADR avoids by keeping deployment
+  state out of this repo entirely
   ([ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md)).
 - **Branch-wise image generation**: rebuild the image again per environment. Rejected —
   reintroduces QA/prod drift risk.
@@ -64,7 +68,7 @@ Negative:
 - Environment promotion state must live somewhere that doesn't churn this repo's
   history — this is deferred to [ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md) (a separate gitops repository), which is not yet
   built. Until it exists, there is no automated promotion path; promotion is manual.
-- Requires robust CI gating on `develop` (tests, security scans) before the image is
+- Requires robust CI gating on `main` (tests, security scans) before the image is
   built, since it is never rebuilt afterward.
 
 ## Status

@@ -1,0 +1,28 @@
+# Sync-wave 1: the IPAddressPool/L2Advertisement CRs, from the local chart
+# at infrastructure/helm/metallb-config (see that chart's Chart.yaml for
+# why this isn't part of the metallb.yaml Application above). Depends on
+# metallb.yaml (wave 0) having reached Healthy first, since these CRs'
+# CRDs are installed by that chart.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: metallb-config
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:hbacharya/EndToEnd.git
+    targetRevision: main
+    path: infrastructure/helm/metallb-config
+    helm:
+      valueFiles:
+        - values-qa.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: metallb-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,32 @@
+# Sync-wave 0: installs cert-manager and its CRDs (crds.enabled: true is
+# the current chart mechanism for this, replacing the older separate CRD
+# manifest). cert-manager-config.yaml (wave 1) creates the actual
+# Issuer/Certificate/ClusterIssuer and must wait for this wave to report
+# Healthy first, since those CRDs must exist before that chart's resources
+# can be applied.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://charts.jetstack.io
+    chart: cert-manager
+    targetRevision: 1.21.1
+    helm:
+      values: |
+        crds:
+          enabled: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

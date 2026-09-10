@@ -1,0 +1,13 @@
+# A self-signed Issuer exists only to mint the CA certificate below - it's
+# a bootstrapping step, never referenced by any Ingress directly. Every
+# real cert (including ArgoCD's own) is issued by the ClusterIssuer in
+# cluster-issuer.yaml, which signs with this CA rather than a fresh random
+# root per certificate - the CA is what actually gets imported into a
+# trust store.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: selfsigned-bootstrap
+  namespace: cert-manager
+spec:
+  selfSigned: {}

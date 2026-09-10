@@ -17,6 +17,9 @@ write a new ADR instead of rewriting an old one; the old one stays as history.
 | [ADR-006](ADR-006-ansible-control-node-and-tooling-placement.md) | Ansible Control Node and Cluster-Admin Tooling Placement | Accepted |
 | [ADR-007](ADR-007-ansible-ssh-auth-via-agent.md) | SSH Authentication for Ansible (ssh-agent, Reusing the Existing Key) | Accepted |
 | [ADR-008](ADR-008-argocd-qa-sizing-and-disabled-components.md) | ArgoCD QA Resource Sizing and Disabled Components | Accepted |
+| [ADR-009](ADR-009-ingress-nginx-exposure-via-metallb.md) | Expose ingress-nginx via MetalLB, Not NodePort | Accepted |
+| [ADR-010](ADR-010-argocd-app-of-apps-structure.md) | ArgoCD App-of-Apps Structure | Accepted |
+| [ADR-011](ADR-011-argocd-private-repo-access-via-deploy-key.md) | ArgoCD Private Repo Access via SSH Deploy Key | Accepted |
 
 Add a row here whenever a new ADR is added, and update the Status column whenever an
 ADR's status changes (e.g. to `Superseded by ADR-00X`) — in the same change, not as a

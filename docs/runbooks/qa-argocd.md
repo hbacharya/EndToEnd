@@ -1,14 +1,18 @@
 # Runbook: QA ArgoCD Bootstrap via Ansible
 
-Installs ArgoCD onto the already-running k3s cluster. Config lives in
-`infrastructure/ansible/roles/argocd_bootstrap` and
+Installs ArgoCD onto the already-running k3s cluster, and seeds its
+App-of-Apps root `Application` in the same run. Config lives in
+`infrastructure/ansible/roles/{argocd_bootstrap,argocd_apps_bootstrap}` and
 `infrastructure/helm/argocd/values-qa.yaml`.
 
-This is the one piece of the platform Ansible installs directly rather than
-leaving to ArgoCD itself - a bootstrapping exception, not a change to the
-rule. Per [`ai/deployment-standards.md`](../../ai/deployment-standards.md), once ArgoCD exists it owns every
-other workload (ingress-nginx, cert-manager, Kafka, Redis, OpenSearch, the
-three apps) - none of that is set up yet.
+Installing ArgoCD itself and seeding its root `Application` are the only
+two things Ansible does directly rather than leaving to ArgoCD - a
+bootstrapping exception, not a change to the rule. Per
+[`ai/deployment-standards.md`](../../ai/deployment-standards.md), once
+ArgoCD is watching the root `Application` (this playbook's last step) it
+owns every other workload (ingress-nginx, cert-manager, MetalLB, and later
+Kafka, Redis, OpenSearch, the three apps) via ordinary GitOps sync - see
+[`qa-platform-ingress.md`](qa-platform-ingress.md).
 
 **Scope: QA only.** This runbook installs ArgoCD *onto the QA k3s cluster*
 via Ansible + Helm. LIVE (AWS EKS) also runs ArgoCD, but Terraform bootstraps
@@ -45,6 +49,11 @@ WSL2 control node - see "Design decisions"):
 4. `helm upgrade --install argocd argo/argo-cd --namespace argocd
    --create-namespace -f <values>` - installs or updates ArgoCD.
 5. Waits for all ArgoCD pods to report `Ready`.
+6. Copies `infrastructure/argocd/root-app.yaml` onto the node and applies
+   it (`kubectl apply -f`) - see
+   [`qa-platform-ingress.md`](qa-platform-ingress.md) for what ArgoCD does
+   from there. Safe to run in the same pass as steps 1-5: step 5 already
+   confirms ArgoCD's pods are `Ready` before this step runs.
 
 ## Design decisions
 
@@ -57,13 +66,21 @@ and disabled components, are now ADRs rather than here:
 - [`docs/adr/ADR-008-argocd-qa-sizing-and-disabled-components.md`](../adr/ADR-008-argocd-qa-sizing-and-disabled-components.md) - QA
   resource values, Dex/notifications disabled.
 
-One thing that stays here, since it's a consequence of timing rather than
-an independent decision: **no ingress yet for the ArgoCD UI itself.**
-ingress-nginx doesn't exist yet - it's an ArgoCD-managed workload that gets
-deployed *through* ArgoCD, so it can't already be there to expose ArgoCD's
-own UI. Initial access is via `kubectl port-forward`, the standard ArgoCD
-getting-started pattern; a real ingress route comes later once
-ingress-nginx is deployed as an Application.
+One thing worth noting, since it was a consequence of timing rather than
+an independent decision: **the App-of-Apps root `Application` (step 6
+above) is what eventually gives ArgoCD's UI a real ingress route**, but
+only once ArgoCD has synced ingress-nginx and cert-manager in - which
+can't happen instantly, since those are themselves ArgoCD-managed
+workloads pulled in *through* the root `Application` this same playbook
+run just applied. Until that sync completes, `kubectl port-forward` (below)
+remains the way in. See [`qa-platform-ingress.md`](qa-platform-ingress.md)
+for the full sync sequence and how `https://argocd-qa.local` comes up.
+
+`argocd-server` keeps serving its own internal self-signed TLS unchanged
+throughout - the ingress in `qa-platform-ingress.md` bolts on as a
+separate `Application` rather than modifying `values-qa.yaml`, so
+`kubectl port-forward` below stays valid exactly as written, before *and*
+after ingress-nginx exists.
 
 ## Verifying it worked / logging in
 
@@ -116,9 +133,8 @@ above.
 
 ## Not yet done
 
-- ingress-nginx, cert-manager (self-signed `ClusterIssuer`), MetalLB - all
-  future ArgoCD-managed workloads, not yet deployed.
-- No actual ArgoCD `Application`/`Project` manifests yet
-  (`infrastructure/argocd/{applications,projects}` is still empty) - there's
-  nothing for ArgoCD to sync until the apps are containerized (a separate,
-  later phase per [`ai/deployment-standards.md`](../../ai/deployment-standards.md)).
+This playbook applies the App-of-Apps root `Application` (step 6 above),
+but doesn't wait for or verify what ArgoCD does with it. See
+[`qa-platform-ingress.md`](qa-platform-ingress.md) for that: watching
+MetalLB/cert-manager/ingress-nginx/ArgoCD's own ingress actually sync in,
+and the manual hosts-file/CA-import steps.

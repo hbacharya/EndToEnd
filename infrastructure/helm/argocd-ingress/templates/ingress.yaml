@@ -1,0 +1,37 @@
+# argocd-server keeps serving its own internal self-signed TLS unchanged
+# (the argo-cd Helm release is untouched - no server.insecure set).
+# ingress-nginx terminates the browser-facing TLS using this chart's own
+# Certificate (backed by our imported CA, so the browser sees a trusted
+# padlock), then re-encrypts to argocd-server's own unrelated self-signed
+# cert on the backend leg and is told not to verify it (nothing trusts
+# that internal cert, and nothing needs to). Two TLS hops instead of one,
+# in exchange for zero changes to ArgoCD's own Helm release.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-server-ingress
+  namespace: argocd
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/proxy-ssl-verify: "off"
+    # ArgoCD's login flow can produce headers/cookies larger than
+    # ingress-nginx's default proxy buffer, causing a post-login redirect
+    # loop - a known, commonly hit gotcha, not specific to this cluster.
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "128k"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - {{ .Values.host }}
+      secretName: {{ .Values.tlsSecretName }}
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 443

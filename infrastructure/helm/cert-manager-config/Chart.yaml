@@ -1,0 +1,10 @@
+apiVersion: v2
+name: cert-manager-config
+description: >
+  A self-signed CA and the ClusterIssuer backed by it, for the QA lab
+  cluster. Not cert-manager itself (installed separately from the upstream
+  jetstack/cert-manager chart) - cert-manager only provides the
+  CustomResourceDefinitions; the actual Issuer/Certificate/ClusterIssuer
+  objects have no equivalent upstream chart to install them from.
+type: application
+version: 0.1.0

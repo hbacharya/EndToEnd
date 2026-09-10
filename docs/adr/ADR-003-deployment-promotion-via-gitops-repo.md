@@ -3,17 +3,17 @@
 ## Context
 
 [ADR-001](ADR-001-repository-and-branching-strategy.md) establishes a single-trunk branching model for application source: the
-container image is built exactly once, on every merge to `develop`, and that same image
+container image is built exactly once, on every merge to `main`, and that same image
 is meant to be promoted unchanged to QA and then LIVE ("build once, deploy many").
 
 That still leaves a question [ADR-001](ADR-001-repository-and-branching-strategy.md) deliberately did not answer: where does the record
 of "which image tag is currently deployed to QA" and "which image tag is currently
 deployed to LIVE" live, and how does it get updated? Storing that in the app repo causes
-CI to commit on every merge, which either pollutes `develop`'s history (if colocated on
+CI to commit on every merge, which either pollutes `main`'s history (if colocated on
 the trunk) or forces a long-lived environment-branch model with its own drift risks
 (the alternative [ADR-001](ADR-001-repository-and-branching-strategy.md) rejected). We also need ArgoCD to watch deployment state that's
 decoupled from app-source commit history, and we need concurrent promotions (two
-`develop` merges finishing CI around the same time) to converge correctly instead of
+`main` merges finishing CI around the same time) to converge correctly instead of
 racing.
 
 ## Decision
@@ -22,7 +22,7 @@ racing.
   per-environment Helm values (`qa/values.yaml`, `live/values.yaml`) and the ArgoCD
   `Application` manifests that point at them. Only CI/automation writes to it — no
   human feature development happens there.
-- On every merge to `develop` in the app repo, CI builds and pushes the image once
+- On every merge to `main` in the app repo, CI builds and pushes the image once
   (as decided in [ADR-001](ADR-001-repository-and-branching-strategy.md)), then commits the new tag into `qa/values.yaml` in the
   gitops repo. ArgoCD watches the gitops repo and auto-syncs QA from it.
 - Promotion to LIVE is a manual-approval job that copies the already-verified QA tag
@@ -77,7 +77,7 @@ Negative:
       manifests.
 - [ ] Update this repo's ArgoCD Application manifests (`infrastructure/argocd/`) to
       point at the gitops repo instead of this repo's Helm values.
-- [ ] Add the CI job (on `develop` merge) that builds+pushes the image, then writes the
+- [ ] Add the CI job (on `main` merge) that builds+pushes the image, then writes the
       tag to `qa/values.yaml` in the gitops repo, with the concurrency queue and
       fetch/retry-on-conflict behavior described above.
 - [ ] Add the manual-approval job that promotes QA's verified tag into

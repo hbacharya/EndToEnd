@@ -1,0 +1,28 @@
+# Sync-wave 2: depends on cert-manager-config's ClusterIssuer and
+# ingress-nginx's IngressClass, both from wave 1, already existing.
+# Exposes ArgoCD's own UI without touching the argo-cd Helm release itself
+# - see infrastructure/helm/argocd-ingress/Chart.yaml and
+# docs/adr/ADR-010-argocd-app-of-apps-structure.md.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-ingress
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:hbacharya/EndToEnd.git
+    targetRevision: main
+    path: infrastructure/helm/argocd-ingress
+    helm:
+      valueFiles:
+        - values-qa.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

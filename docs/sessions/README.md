@@ -15,6 +15,7 @@ there").
 | [001](001-qa-machine-setup.md) | Claude Code | QA k3s cluster VMs provisioned via Terraform + Hyper-V. |
 | [002](002-adr-workflow-and-branching-strategy.md) | Claude Code | Fixed ADR-001 to cover branching + build-once-deploy-many; split promotion into a new pending ADR-003; formalized the ADR change/supersede workflow; added navigable indexes across `docs/`. |
 | [003](003-qa-ansible-k3s-argocd.md) | Claude Code | Confirmed k3s and the Ansible control-node setup; bootstrapped the k3s cluster and ArgoCD via Ansible + Helm; a follow-on documentation review pass added 5 ADRs, split the Ansible runbooks three ways, converted cross-references repo-wide to real links, and added new concept/cheatsheet docs. |
+| [004](004-qa-platform-ingress.md) | Claude Code | Authored (not yet applied) MetalLB, cert-manager, and ingress-nginx as ArgoCD Applications, an App-of-Apps root split by category, and an ingress for ArgoCD's own UI at `argocd-qa.local`; added ADR-009/ADR-010. |
 
 Add a row here whenever a new session note is added, in the same change.
 

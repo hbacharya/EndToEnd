@@ -35,11 +35,11 @@ LIVE:
 
 ## CI/CD Flow
 
-- Single trunk branch, `develop`. See
+- Single trunk branch, `main`. See
   `docs/adr/ADR-001-repository-and-branching-strategy.md` for the full rationale.
-- Feature branches merge into `develop` via PR. CI (build + unit tests) runs on the
-  feature branch PR and again on `develop` after merge.
-- The `develop` merge is also the only place the container image is built: build, test,
+- Feature branches merge into `main` via PR. CI (build + unit tests) runs on the
+  feature branch PR and again on `main` after merge.
+- The `main` merge is also the only place the container image is built: build, test,
   build the image, push it, tagged with the commit SHA/build id.
 - Promotion to QA and LIVE is deployment *state* (which tag is currently deployed per
   environment), tracked outside this repo in a separate gitops repository, not as a
