@@ -148,6 +148,12 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Terraform: VPC/networking module
 - [ ] Terraform: EKS module, IAM/IRSA
 - [ ] Terraform remote state (S3 + DynamoDB locking)
+- [ ] Evaluate Terraform Workspaces if LIVE ever needs multiple instances of
+      itself (e.g. a staging vs. prod split purely within AWS) - not a fit
+      for the QA vs. LIVE split itself, since their underlying
+      infrastructure differs too much (Hyper-V vs. AWS) for one shared
+      config to make sense (see `docs/learning/concepts/terraform.md`'s
+      "Workspace" section).
 - [ ] LIVE deployment pipeline (manual trigger, deploys QA-verified image only)
 
 ## Documentation & architecture

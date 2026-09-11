@@ -237,6 +237,24 @@ already exists vs. what needs to change. Two things worth remembering:
   secrets** - marking `hyperv_password` as `sensitive = true` only hides it
   from CLI output, it does not encrypt or omit it from the state file.
 
+Good practice beyond solo/local use is to store state in a remote backend
+(e.g. S3, Azure Blob, Terraform Cloud) instead of on disk - it enables
+locking (stops two people running `apply` at the same time from corrupting
+it), gives a team shared access to the same state, and survives a lost
+laptop. This project keeps state local since it's single-developer and
+QA-only.
+
+## Workspace
+
+A way to reuse the same `.tf` config across multiple independent state
+files (e.g. `staging`, `prod`) - switch with `terraform workspace select
+<name>`, and reference the active one in config via `terraform.workspace`,
+often to pick different variable values per environment. Not used in this
+project: QA and LIVE are kept as fully separate root configs
+(`environments/qa`, `environments/live`) instead, since their underlying
+infrastructure differs too much (Hyper-V vs. AWS) for one shared config to
+make sense.
+
 ## Command lifecycle
 
 Run from the root config's own directory (e.g.
