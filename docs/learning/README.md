@@ -16,20 +16,11 @@ A one-line summary of each - open the file for the full explanation.
 - [`terraform.md`](concepts/terraform.md) - providers, resources, modules,
   state, and the command lifecycle, mapped directly onto
   `infrastructure/terraform/environments/qa`.
-- [`hyperv.md`](concepts/hyperv.md) - virtual switches, VM generations, disk
-  types, and why the Hyper-V Terraform provider talks over WinRM even to
-  itself.
-- [`cloud-init.md`](concepts/cloud-init.md) - how a cloud image gets
-  personalized on first boot, the NoCloud datasource, and why *which*
-  datasource actually runs isn't automatic.
-- [`case-study-azure-datasource.md`](concepts/case-study-azure-datasource.md) -
-  a real multi-hour bug (Ubuntu's Azure cloud image silently ignoring our
-  configuration) - how it was found without booting a VM, and how it was
-  fixed twice (first a targeted patch, then a better root-level choice).
-- [`windows-vm-image-tooling.md`](concepts/windows-vm-image-tooling.md) -
-  NTFS sparse files, reading/writing a Linux filesystem inside a VHD/VHDX
-  from Windows (7-Zip, WSL2), and converting between VM disk formats
-  (`qemu-img`).
+- [`qa-vm-provisioning.md`](concepts/qa-vm-provisioning.md) - what a golden
+  image is, Hyper-V VM/disk concepts (virtual switches, VM generations, disk
+  types, WinRM), cloud-init personalization (the NoCloud datasource), and
+  Windows-side tooling for inspecting/converting VM disk images (7-Zip,
+  WSL2, `qemu-img`) - everything involved in getting a QA VM to exist.
 - [`agentic-coding.md`](concepts/agentic-coding.md) - how `CLAUDE.md` /
   `AGENTS.md` / `ai/*.md` instruct the agent, and the difference between the
   model's context window (1M tokens) and account-level usage limits.

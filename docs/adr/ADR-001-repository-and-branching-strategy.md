@@ -31,7 +31,7 @@ unchanged.
 **5. Promotion is not a branch merge.**
 Which image tag is currently deployed to QA and to LIVE is deployment *state*, not
 source code — it does not live as a branch or a file change in this repository. See
-[ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md) for how that state is tracked and promoted.
+[ADR-002](ADR-002-deployment-promotion-via-gitops-repo.md) for how that state is tracked and promoted.
 
 ## Alternatives Considered
 
@@ -46,7 +46,7 @@ source code — it does not live as a branch or a file change in this repository
   tag-bump commit on every merge) to the same branch history used for human feature
   development, which is exactly the friction this ADR avoids by keeping deployment
   state out of this repo entirely
-  ([ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md)).
+  ([ADR-002](ADR-002-deployment-promotion-via-gitops-repo.md)).
 - **Branch-wise image generation**: rebuild the image again per environment. Rejected —
   reintroduces QA/prod drift risk.
 - **Per-environment rebuilds with environment-specific images** built from the same
@@ -66,7 +66,7 @@ Positive:
 Negative:
 
 - Environment promotion state must live somewhere that doesn't churn this repo's
-  history — this is deferred to [ADR-003](ADR-003-deployment-promotion-via-gitops-repo.md) (a separate gitops repository), which is not yet
+  history — this is deferred to [ADR-002](ADR-002-deployment-promotion-via-gitops-repo.md) (a separate gitops repository), which is not yet
   built. Until it exists, there is no automated promotion path; promotion is manual.
 - Requires robust CI gating on `main` (tests, security scans) before the image is
   built, since it is never rebuilt afterward.

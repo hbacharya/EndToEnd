@@ -1,10 +1,10 @@
 # Runbooks
 
 A runbook is the step-by-step "how to actually run this" doc for one piece
-of infrastructure - prerequisites, the standard workflow, verification
-steps, and the gotchas hit while building it. It answers *how*, not *why*
-- see "Relationship to other docs" below for where the reasoning behind
-each step actually lives.
+of infrastructure - prerequisites, the standard workflow, and verification
+steps. It answers *how*, not *why* - see "Relationship to other docs" below
+for where the reasoning behind each step, and troubleshooting for problems
+already hit, actually live.
 
 ## Index
 
@@ -70,7 +70,11 @@ middle of the sequence.
 - **[`docs/learning/concepts/`](../learning/concepts/)** holds background/conceptual explanations
   (what is Terraform, how does cloud-init work) that a runbook assumes
   and links to rather than re-teaches.
+- **[`docs/troubleshooting/`](../troubleshooting/README.md)** holds symptom-first
+  write-ups of problems actually hit - a runbook doesn't need to carry its
+  own "known gotchas" list; link there instead.
 
-A runbook itself should stay lean: setup steps, the commands to run, how
-to verify it worked, and gotchas actually hit - not decision rationale or
-narrative, both of which drift out of sync if duplicated in two places.
+A runbook itself should stay lean: setup steps, the commands to run, and
+how to verify it worked - not decision rationale, narrative, or
+troubleshooting write-ups, all of which drift out of sync if duplicated in
+two places.

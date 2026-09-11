@@ -67,7 +67,7 @@ happen, end to end, within the session.
   per-environment branches" - the specific label was never a considered
   choice with real alternatives, just a naming slip that was never
   actually implemented. Corrected `develop` -> `main` in place in
-  ADR-001's Decision/Consequences text and throughout ADR-003, leaving
+  ADR-001's Decision/Consequences text and throughout ADR-002, leaving
   only the "Alternatives Considered" description of the rejected
   three-branch model (`develop`/`qa`/`main` as three *distinct* branches)
   untouched, since blindly replacing `develop` there would have collided

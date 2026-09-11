@@ -43,7 +43,7 @@ LIVE:
   build the image, push it, tagged with the commit SHA/build id.
 - Promotion to QA and LIVE is deployment *state* (which tag is currently deployed per
   environment), tracked outside this repo in a separate gitops repository, not as a
-  branch merge here. See `docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md` —
+  branch merge here. See `docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md` —
   **status: Pending**, not yet implemented. Until that repo and its CI jobs exist,
   promotion to QA/LIVE is manual.
 - LIVE deployment additionally includes provisioning the EKS cluster first if it isn't
@@ -57,6 +57,6 @@ LIVE:
 - `infrastructure/terraform/modules` — reusable modules (Hyper-V VM, EKS cluster).
 - `infrastructure/ansible` — playbooks/roles for QA VM configuration (k3s install, ArgoCD bootstrap).
 - `infrastructure/helm/todo-{api,ui,worker}` — one Helm chart per app, with `values-qa.yaml` / `values-live.yaml`.
-- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests. Once ADR-003 is implemented, these point at the separate gitops repo rather than this repo's Helm values.
+- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests. Once ADR-002 is implemented, these point at the separate gitops repo rather than this repo's Helm values.
 - `infrastructure/kubernetes` — raw manifests for cluster-level prerequisites not owned by an ArgoCD-managed Helm release, if any arise.
-- `todo-gitops` (separate repository, not yet created — see ADR-003) — per-environment Helm values (`qa/values.yaml`, `live/values.yaml`) and the ArgoCD Application manifests that consume them; written to only by CI/automation.
+- `todo-gitops` (separate repository, not yet created — see ADR-002) — per-environment Helm values (`qa/values.yaml`, `live/values.yaml`) and the ArgoCD Application manifests that consume them; written to only by CI/automation.

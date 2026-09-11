@@ -46,10 +46,16 @@ data "archive_file" "cloud_init_seed" {
 }
 
 resource "hyperv_iso_image" "cloud_init_seed" {
+  # Must be uppercase - the provider validates this even though cloud-init
+  # itself matches the label case-insensitively.
   volume_name               = "CIDATA"
   source_zip_file_path      = data.archive_file.cloud_init_seed.output_path
   source_zip_file_path_hash = data.archive_file.cloud_init_seed.output_sha
   destination_iso_file_path = local.seed_iso_path
+  # Must be a recordable/generic type, not "dvdrom" - DVD-ROM is a read-only,
+  # factory-pressed physical media type, and the authoring API can't create
+  # content as that type. "disk" is a plain ISO file, no physical-media
+  # semantics.
   iso_media_type            = "disk"
   # Plain iso9660 (Level 1) can't represent our lowercase, hyphenated,
   # >8-character filenames (user-data, meta-data, network-config) - without
@@ -106,6 +112,8 @@ resource "hyperv_machine_instance" "vm" {
 
   processor_count = var.vcpu_count
 
+  # static_memory and dynamic_memory are mutually exclusive - only set
+  # static_memory = true here, don't also set dynamic_memory = false.
   static_memory        = true
   memory_startup_bytes = var.memory_bytes
   memory_minimum_bytes = var.memory_bytes

@@ -1,11 +1,14 @@
-# ADR-002 QA Golden Image Source (Ubuntu Generic Cloud Image + qemu-img)
+# ADR-003 QA VM Golden Image Source (Ubuntu Generic Cloud Image + qemu-img)
 
 ## Context
 
-The QA k3s VMs (`infrastructure/terraform/environments/qa`) are provisioned
-via Hyper-V differencing disks off one shared "golden" VHDX, built once by
-`golden-image.tf` and personalized per-VM via cloud-init (hostname, static
-IP, SSH key) through a NoCloud seed ISO. This requires a Hyper-V-bootable
+The QA k3s VMs ([`infrastructure/terraform/environments/qa`](../../infrastructure/terraform/environments/qa)) are provisioned
+via Hyper-V
+[differencing disks](../learning/concepts/qa-vm-provisioning.md#differencing-disks)
+off one shared "golden" VHDX, built once by
+`golden-image.tf` and personalized per-VM via
+[cloud-init](../learning/concepts/qa-vm-provisioning.md#cloud-init) (hostname,
+static IP, SSH key) through a NoCloud seed ISO. This requires a Hyper-V-bootable
 Ubuntu 24.04 base image that can be built fully unattended (no interactive
 installer) and whose cloud-init actually reads that seed ISO on first boot.
 
@@ -21,19 +24,15 @@ small standalone binary, not the full QEMU emulator suite).
 - **Ubuntu's Azure-flavored VHD** (`...-azure.vhd.tar.gz`) - what this
   project started with, since it's the only VHD-format image Ubuntu
   publishes, avoiding any conversion step. Rejected after causing a
-  multi-hour production incident: the image ships cloud-init hard-restricted
-  to the Azure datasource (`/etc/cloud/cloud.cfg.d/90_dpkg.cfg:
-  datasource_list: [ Azure ]`), which never resolves on plain Hyper-V - our
-  NoCloud seed ISO was never read at all (no hostname, no static IP, long
-  boot hangs retrying a metadata service that doesn't exist here). A working
-  fix was found (patching the image's ext4 filesystem via WSL2 to add an
-  override), but this alternative was chosen instead because: (a) it removes
-  the WSL2 dependency and the ext4-patching step entirely, since the generic
-  image carries no cloud-provider-specific restriction to begin with, and
-  (b) it avoids repeat exposure if Canonical changes the Azure image's
-  cloud-init tuning again in a future release. See
-  [`docs/learning/concepts/case-study-azure-datasource.md`](../learning/concepts/case-study-azure-datasource.md) for the full
-  diagnostic story.
+  multi-hour incident: the image's cloud-init is hard-restricted to the
+  Azure datasource, which never resolves on plain Hyper-V, so our NoCloud
+  seed ISO was never read at all. A working patch for that restriction was
+  found and could have been kept, but the generic image was chosen instead
+  since it removes that patch entirely and avoids the same class of
+  restriction recurring in a future Ubuntu release. See
+  [`docs/troubleshooting/case-study-azure-datasource.md`](../troubleshooting/case-study-azure-datasource.md)
+  for the full diagnostic story - what broke, how it was found without
+  booting a VM, and how it was fixed twice.
 - **Packer with the `hyperv-iso` builder** - the more common professional
   approach for building golden images (drives the real Ubuntu installer ISO
   through an automated `autoinstall` config inside a temporary Hyper-V VM).
@@ -63,7 +62,7 @@ Negative:
   Hyper-V-native format, and `qemu-img`'s VHDX output is itself flagged as
   an NTFS sparse file, requiring the same "materialize a plain copy before
   `Resize-VHD`" workaround we needed for the original Azure VHD (see
-  [`docs/runbooks/qa-terraform.md`](../runbooks/qa-terraform.md#known-gotchas-hit-while-building-this), "Known gotchas").
+  [`docs/learning/concepts/qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md#ntfs-sparse-files)).
 
 ## Status
 

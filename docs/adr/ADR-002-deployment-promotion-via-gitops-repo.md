@@ -1,4 +1,4 @@
-# ADR-003 Deployment Promotion via a Separate GitOps Repository
+# ADR-002 Deployment Promotion via a Separate GitOps Repository
 
 ## Context
 

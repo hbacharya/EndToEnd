@@ -55,8 +55,8 @@ See [`ai/deployment-standards.md`](../../ai/deployment-standards.md#tooling-boun
 
 4. **The SSH key** Terraform's cloud-init already trusts, copied into the
    distro's own native filesystem (not accessed via `/mnt/c` - see
-   [`qa-terraform.md`](qa-terraform.md#known-gotchas-hit-while-building-this)'s "Known gotchas" for why keys need this) with locked-down
-   permissions:
+   [`docs/learning/concepts/wsl2.md`](../learning/concepts/wsl2.md) for why
+   keys need this) with locked-down permissions:
    ```bash
    mkdir -p ~/.ssh && cp /mnt/c/Users/<you>/.ssh/id_rsa* ~/.ssh/ && chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_rsa && chmod 644 ~/.ssh/id_rsa.pub
    ```

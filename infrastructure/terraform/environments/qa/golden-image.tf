@@ -14,7 +14,7 @@
 # datasource only, which never resolves on plain Hyper-V, silently breaking
 # our whole cloud-init seed-ISO mechanism (wrong IPs, no hostname, long boot
 # hangs). The generic image carries no cloud-provider-specific tuning. See
-# docs/learning/concepts/case-study-azure-datasource.md for the full story of how that
+# docs/troubleshooting/case-study-azure-datasource.md for the full story of how that
 # was found and why this is the more standard approach generally (every major
 # distro - Ubuntu, Debian, Rocky, AlmaLinux - publishes a "generic" cloud
 # image in qcow2 for exactly this kind of non-cloud-provider use, converted

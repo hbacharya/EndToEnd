@@ -5,7 +5,7 @@ IPs, hostnames never applying, long unexplained boot hangs) while building
 the QA k3s VMs. Worth understanding both *what* it was and *how* it was
 found and ultimately resolved, since the diagnostic technique and the
 underlying lesson both generalize well beyond this one bug. Assumes you've
-read [`cloud-init.md`](cloud-init.md) first.
+read [`qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md#cloud-init) first.
 
 ## The bug
 
@@ -33,7 +33,8 @@ even being looked at in the first place.
 7-Zip has a built-in ext4 filesystem parser and can browse *inside* a
 VHDX's contents directly - list partitions, extract individual files -
 entirely as a Windows-native tool, no Linux involved (see
-[`windows-vm-image-tooling.md`](windows-vm-image-tooling.md)). That let us pull
+[`qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md#windows-tooling-for-vm-disk-images)).
+That let us pull
 `90_dpkg.cfg` straight out of the disk image and read it in seconds,
 instead of continuing to guess from boot symptoms and network probes.
 Worth remembering generally: when you have direct access to a disk image,
@@ -61,7 +62,8 @@ tuning again), and every major distro publishes a "generic"/"GenericCloud"
 cloud image specifically for non-cloud-provider use, carrying no
 provider-specific restriction at all. The pipeline was switched to
 download Ubuntu's generic cloud image (qcow2) and convert it locally with
-`qemu-img` (see [`windows-vm-image-tooling.md`](windows-vm-image-tooling.md)) -
+`qemu-img` (see
+[`qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md#windows-tooling-for-vm-disk-images)) -
 removing the WSL2 dependency and the ext4-patching step entirely, since
 there was no longer a restriction to patch around. One new gotcha surfaced
 in the switch: `qemu-img`'s own VHDX output was *also* flagged as an NTFS
@@ -73,7 +75,7 @@ different tool - same fix, materialize a plain copy first.
 Honestly, not fully - it was picked at the very start mainly because it's
 the only Hyper-V-native VHD format Ubuntu publishes, without checking
 whether it carried this kind of provider-specific tuning. See
-[`docs/adr/ADR-002-qa-golden-image-source.md`](../../adr/ADR-002-qa-golden-image-source.md) for the full alternatives
+[`docs/adr/ADR-003-qa-golden-image-source.md`](../adr/ADR-003-qa-golden-image-source.md) for the full alternatives
 comparison (including Packer, which was considered and passed over for a
 bigger reason than this bug alone). The lesson isn't "always avoid
 provider-specific images" - it's: when picking a base image, check what

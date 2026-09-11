@@ -26,9 +26,9 @@ Terraform config lives in `infrastructure/terraform/environments/qa` +
   growth path (k3s supports multi-server HA natively; the switch to
   kubeadm-style ops was considered and set aside, not ruled out forever).
 - Golden image built from Ubuntu's generic cloud image + `qemu-img`, not the
-  Azure-flavored VHD → [`docs/adr/ADR-002-qa-golden-image-source.md`](../adr/ADR-002-qa-golden-image-source.md).
+  Azure-flavored VHD → [`docs/adr/ADR-003-qa-golden-image-source.md`](../adr/ADR-003-qa-golden-image-source.md).
 - Hyper-V provider talks WinRM over HTTP/5985 + NTLM (loopback-only,
-  deliberate tradeoff - see [`docs/learning/concepts/hyperv.md`](../learning/concepts/hyperv.md)).
+  deliberate tradeoff - see [`docs/learning/concepts/qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md#hyper-v)).
 - A dedicated local Windows account (`tf-hyperv`) authenticates Terraform,
   not the personal/Microsoft-linked login.
 - Reused the existing SSH keypair rather than generating a new one.
@@ -45,13 +45,12 @@ Terraform config lives in `infrastructure/terraform/environments/qa` +
 ## Notable learnings (see [`docs/learning/`](../learning/) for full detail)
 
 - The session's central bug and how it was diagnosed/fixed:
-  [`concepts/case-study-azure-datasource.md`](../learning/concepts/case-study-azure-datasource.md).
-- Terraform, Hyper-V, and cloud-init fundamentals, mapped onto this
-  project's actual files: [`concepts/terraform.md`](../learning/concepts/terraform.md),
-  [`hyperv.md`](../learning/concepts/hyperv.md),
-  [`cloud-init.md`](../learning/concepts/cloud-init.md).
-- Windows-side tooling for VM disk images (7-Zip, WSL2, `qemu-img`):
-  [`concepts/windows-vm-image-tooling.md`](../learning/concepts/windows-vm-image-tooling.md).
+  [`docs/troubleshooting/case-study-azure-datasource.md`](../troubleshooting/case-study-azure-datasource.md).
+- Terraform fundamentals, mapped onto this project's actual files:
+  [`concepts/terraform.md`](../learning/concepts/terraform.md).
+- Hyper-V, cloud-init, and Windows-side VM disk tooling (7-Zip, WSL2,
+  `qemu-img`), all in one place:
+  [`concepts/qa-vm-provisioning.md`](../learning/concepts/qa-vm-provisioning.md).
 - How this project instructs its AI agent, and context window vs. usage
   limits: [`concepts/agentic-coding.md`](../learning/concepts/agentic-coding.md).
 

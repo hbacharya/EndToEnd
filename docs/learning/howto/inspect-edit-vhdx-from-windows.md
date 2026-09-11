@@ -2,7 +2,7 @@
 
 Quick recipe for looking inside (or editing) a Linux VM's disk image without
 booting it. See
-[`docs/learning/concepts/windows-vm-image-tooling.md`](../concepts/windows-vm-image-tooling.md)
+[`docs/learning/concepts/qa-vm-provisioning.md`](../concepts/qa-vm-provisioning.md#windows-tooling-for-vm-disk-images)
 for why this works and what can go wrong.
 
 ## Read-only: browse/extract a file (7-Zip, no elevation needed)

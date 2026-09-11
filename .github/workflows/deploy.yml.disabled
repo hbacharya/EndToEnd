@@ -4,7 +4,7 @@
 # `.github/workflows/*.yml`/`*.yaml` files, flat, are recognized).
 #
 # Re-enable by filling in real content once the promotion mechanism is
-# actually built (see docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md,
+# actually built (see docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md,
 # status Pending) and renaming back to `deploy.yml`.
 
 name: Deploy

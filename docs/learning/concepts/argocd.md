@@ -86,7 +86,7 @@ exactly this situation.
 - `infrastructure/argocd/{applications,projects}` - still empty; where
   actual `Application`/`Project` manifests will live once there's
   something to sync.
-- [`docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md`](../../adr/ADR-003-deployment-promotion-via-gitops-repo.md) -
+- [`docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md`](../../adr/ADR-002-deployment-promotion-via-gitops-repo.md) -
   a related, still-`Pending` decision about *where* the Application
   manifests ArgoCD watches will eventually live (a separate `todo-gitops`
   repo, not this one).

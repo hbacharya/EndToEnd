@@ -15,7 +15,7 @@ changed going forward.
   decision. Went through two iterations in-session as the branching model
   itself was reconsidered (see Key decisions) — acceptable because nothing
   had been built against the earlier draft yet.
-- Added [`docs/adr/ADR-003-deployment-promotion-via-gitops-repo.md`](../adr/ADR-003-deployment-promotion-via-gitops-repo.md), status
+- Added [`docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md`](../adr/ADR-002-deployment-promotion-via-gitops-repo.md), status
   **Pending** — the deployment-promotion mechanism, deliberately split out
   from ADR-001 since it's a separate decision blocked on infrastructure not
   built yet.
@@ -46,7 +46,7 @@ changed going forward.
   commits to the same branch history used for human feature work.
 - **Deployment-promotion state lives outside the app repo.** Which image tag
   is currently deployed per environment is tracked in a separate, future
-  `todo-gitops` repository ([ADR-003](../adr/ADR-003-deployment-promotion-via-gitops-repo.md)), not as a file change in this repo —
+  `todo-gitops` repository ([ADR-002](../adr/ADR-002-deployment-promotion-via-gitops-repo.md)), not as a file change in this repo —
   this is the standard GitOps pattern (Argo CD's own docs recommend it) and
   avoids CI committing on every merge to whatever branch holds app source.
 - **Concurrent-promotion race, handled up front rather than deferred.** Two
@@ -67,7 +67,7 @@ changed going forward.
   change; no automated staleness check exists yet (not justified at this
   repo's size).
 
-## Follow-ups (see [ADR-003's own ToDo list](../adr/ADR-003-deployment-promotion-via-gitops-repo.md#todo-before-this-can-move-to-accepted) for the full detail)
+## Follow-ups (see [ADR-002's own ToDo list](../adr/ADR-002-deployment-promotion-via-gitops-repo.md#todo-before-this-can-move-to-accepted) for the full detail)
 
 - Create the `todo-gitops` repository and its `qa/values.yaml` /
   `live/values.yaml` / ArgoCD `Application` manifests.
