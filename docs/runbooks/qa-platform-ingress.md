@@ -87,12 +87,12 @@ ssh ubuntu@192.168.1.201
 kubectl -n argocd get applications
 ```
 
-You should see, in order: `metallb` and `cert-manager` reach
-`Synced`/`Healthy` first (sync-wave 0), then `metallb-config`,
+You should see `root-app-of-apps` itself, plus, in order as they sync:
+`metallb` and `cert-manager` first (sync-wave 0), then `metallb-config`,
 `cert-manager-config`, and `ingress-nginx` (sync-wave 1), then
 `argocd-ingress` (sync-wave 2 - it needs `cert-manager-config`'s
 `ClusterIssuer` and `ingress-nginx`'s `IngressClass` from wave 1 to
-already exist). Re-run the `get applications` command until all six show
+already exist). Re-run the `get applications` command until all seven show
 `Synced`/`Healthy` - this can take a couple of minutes on first sync
 (pulling several container images).
 
@@ -207,6 +207,19 @@ described in [`qa-argocd.md`](qa-argocd.md#verifying-it-worked--logging-in).
   your own CA cert (not a private key, and not actually secret - a CA
   *certificate* is meant to be distributed) for your own lab cluster.
   Worth running this step yourself if the assistant declines.
+- **A change to `root-app.yaml` in git does nothing on its own.** Unlike
+  every other `Application` in this repo, it's not recursively synced by
+  ArgoCD (that's the point - see ADR-010), so editing it (e.g. its
+  `repoURL`) requires re-running `ansible-playbook argocd-bootstrap.yml`
+  to actually push the change to the cluster. Symptom if forgotten:
+  `kubectl describe application root-app-of-apps` keeps showing the *old*
+  `Spec.Source` values no matter how long you wait or how many times you
+  force a refresh.
+- **ArgoCD only syncs what's actually on the remote.** If `SYNC STATUS`
+  shows `app path does not exist` (or the whole tree is missing) even
+  after repo credentials are confirmed working, check whether the branch
+  has actually been pushed to GitHub - local, uncommitted, or unpushed
+  changes are invisible to ArgoCD no matter how correct they are on disk.
 
 ## Not yet done
 

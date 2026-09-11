@@ -16,16 +16,21 @@ folder layout.
 
 ## Outcome
 
-All manifests, local Helm charts, Ansible roles, and documentation for
-this phase are written and committed to the repo - **not yet applied to
-the actual running cluster.** That's the immediate next step: run the
-(now single, merged) `argocd-bootstrap.yml` playbook, watch ArgoCD sync
-MetalLB, cert-manager, ingress-nginx, and ArgoCD's own ingress in, then
-the two manual Windows-side steps (hosts entry, CA import) - all spelled
-out in [`qa-argocd.md`](../runbooks/qa-argocd.md) and
-[`docs/runbooks/qa-platform-ingress.md`](../runbooks/qa-platform-ingress.md).
-Unlike session 003, this session's file-authoring and its
-apply-to-real-cluster step are split across two sittings rather than one.
+Fully applied and verified against the real cluster, not just authored.
+All seven `Application`s (`root-app-of-apps`, `metallb`, `cert-manager`,
+`metallb-config`, `cert-manager-config`, `ingress-nginx`,
+`argocd-ingress`) show `Synced`/`Healthy`; `ingress-nginx-controller` got
+`192.168.1.210` from MetalLB's pool; `argocd-server-cert` shows
+`READY: True`; and `https://argocd-qa.local` is reachable from Windows
+with a trusted padlock (CA imported) after the hosts-file entry. Getting
+there took three additional real fixes beyond what was authored earlier
+in the session - see "Key decisions" and "Notable learnings" below:
+the private-repo credential gap (ADR-011), a stale live `root-app.yaml`
+spec that a git-only edit didn't reach, and the repo simply never having
+been pushed to GitHub in the first place. Unlike session 003, this
+session's file-authoring and its apply-and-debug-against-the-real-cluster
+step were split across two sittings rather than one - but both did
+happen, end to end, within the session.
 
 ## Key decisions
 
@@ -146,6 +151,29 @@ See [`docs/roadmap/backlog.md`](../roadmap/backlog.md). Notably:
   values that change across versions - worth doing again for any future
   third-party chart integration, given how easily a plausible-looking but
   outdated key silently no-ops.
+- **A `helm upgrade --install` chart-download timeout turned out to be a
+  one-off transient failure**, not a real bug - diagnosed by isolating
+  variables one at a time (curl HEAD for basic reachability, a real curl
+  download for MTU/large-transfer issues, `helm pull`/`helm upgrade`
+  directly to separate Ansible from Helm) rather than guessing at a fix. A
+  plain retry of the original `ansible-playbook argocd-bootstrap.yml`
+  succeeded.
+- **Editing `root-app.yaml` in git does nothing to the live cluster by
+  itself.** It's deliberately excluded from ArgoCD's own recursive sync
+  (ADR-010), so after changing its `repoURL` to the SSH form, the live
+  `Application` object kept running the old (HTTPS, unauthenticated) spec
+  until the Ansible playbook was explicitly re-run to re-apply it - visible
+  in `kubectl describe application root-app-of-apps`'s `Spec.Source.Repo
+  URL` still showing the old value after the git-only edit. Any future
+  change to this one file needs the same manual re-apply, unlike every
+  other `Application` in the repo.
+- **ArgoCD only ever sees what's actually pushed to the remote it's
+  configured to watch** - obvious in hindsight, but this whole session's
+  work had been authored and edited locally without ever being committed
+  or pushed, so the very first sync attempt failed with `app path does not
+  exist` even after the private-repo credential problem was fixed. Worth
+  treating "has this actually been pushed?" as a standing question before
+  troubleshooting *why* ArgoCD can't find something, not after.
 
 ## Retrospective
 
@@ -173,6 +201,15 @@ building the App-of-apps bootstrap in ADR-010, the same way ingress
 exposure and CA trust handling were confirmed up front - repo visibility
 just wasn't on that list. Worth adding "is the source repo public or
 private" as a standing question for any future GitOps/CI integration in
-this project, not just this one.
+this project, not just this one. Separately, didn't flag "this has to
+actually be committed and pushed before ArgoCD can see any of it" until
+the sync error forced the question - worth stating that explicitly up
+front on any future GitOps-related work, the same way the private-repo
+question now is. And after editing `root-app.yaml`'s `repoURL`, didn't
+anticipate that a git-only edit wouldn't reach the live cluster (it's the
+one file deliberately outside ArgoCD's own sync) - cost an extra
+describe/re-run cycle to notice the live spec still showed the old URL;
+worth remembering as a standing exception whenever `root-app.yaml`
+specifically is touched again.
 
 Full checklist: [`docs/learning/howto/claude-code-session-best-practices.md`](../learning/howto/claude-code-session-best-practices.md).
