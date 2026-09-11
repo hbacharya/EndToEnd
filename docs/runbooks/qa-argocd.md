@@ -60,7 +60,7 @@ WSL2 control node - see "Design decisions"):
 Where `helm`/`kubectl` execute, and ArgoCD's QA-specific resource sizing
 and disabled components, are now ADRs rather than here:
 
-- [`docs/adr/ADR-006-ansible-control-node-and-tooling-placement.md`](../adr/ADR-006-ansible-control-node-and-tooling-placement.md) -
+- [`docs/adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md`](../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md) -
   `helm`/`kubectl` run on `qa-control-plane` itself, not the WSL2 control
   node.
 - [`docs/adr/ADR-008-argocd-qa-sizing-and-disabled-components.md`](../adr/ADR-008-argocd-qa-sizing-and-disabled-components.md) - QA

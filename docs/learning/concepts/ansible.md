@@ -6,7 +6,7 @@ control-node setup this file describes, and
 [`qa-k3s.md`](../../runbooks/qa-k3s.md) /
 [`qa-argocd.md`](../../runbooks/qa-argocd.md) for the two playbooks that
 build on it, and
-[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-tooling-placement.md) /
+[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md) /
 [`ADR-007`](../../adr/ADR-007-ansible-ssh-auth-via-agent.md) for why the
 control node and SSH auth are set up the way they are.
 
@@ -130,5 +130,5 @@ Three ways to run something imperative, in order of preference:
 - Where Ansible itself runs from (WSL2 Ubuntu, not the cluster nodes) and
   how it authenticates (`ssh-agent`, reusing an existing
   passphrase-protected key) are decisions, not concepts - see
-  [`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-tooling-placement.md)
+  [`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md)
   and [`ADR-007`](../../adr/ADR-007-ansible-ssh-auth-via-agent.md).

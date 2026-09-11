@@ -3,7 +3,7 @@ name: argocd-ingress
 description: >
   Ingress and Certificate exposing ArgoCD's own UI at a stable HTTPS URL,
   without touching the argo-cd Helm release itself (which stays
-  Ansible-managed - see docs/adr/ADR-006-ansible-control-node-and-tooling-placement.md).
+  Ansible-managed - see docs/adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md).
   Bolts onto the already-existing argocd-server Service; argocd-server
   keeps serving its own internal self-signed TLS unchanged (no
   configs.params."server.insecure"), and ingress-nginx re-encrypts to it

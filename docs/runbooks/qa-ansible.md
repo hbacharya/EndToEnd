@@ -103,7 +103,7 @@ playbook to run next depends on what you're doing - see
 
 ## Design decisions
 
-- [`docs/adr/ADR-006-ansible-control-node-and-tooling-placement.md`](../adr/ADR-006-ansible-control-node-and-tooling-placement.md) -
+- [`docs/adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md`](../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md) -
   WSL2 Ubuntu as the Ansible control node (not Debian, not a Docker
   container, not the cluster nodes themselves).
 - [`docs/adr/ADR-007-ansible-ssh-auth-via-agent.md`](../adr/ADR-007-ansible-ssh-auth-via-agent.md) -

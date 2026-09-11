@@ -3,7 +3,7 @@
 Notes from bootstrapping ArgoCD onto the QA cluster (session 003) - see
 [`docs/runbooks/qa-argocd.md`](../../runbooks/qa-argocd.md)
 for the operational how-to, and
-[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-tooling-placement.md) /
+[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md) /
 [`ADR-008`](../../adr/ADR-008-argocd-qa-sizing-and-disabled-components.md)
 for the decisions behind how it's installed and sized.
 
@@ -47,7 +47,7 @@ ArgoCD is supposed to own every workload's deployment - but something has
 to deploy *ArgoCD itself* first, since it obviously can't manage its own
 installation before it exists. This is why Ansible installs it directly
 via Helm
-([`ADR-006`](../../adr/ADR-006-ansible-control-node-and-tooling-placement.md))
+([`ADR-006`](../../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md))
 rather than through an Application manifest: a one-time, deliberate
 exception to the "ArgoCD owns everything" rule, not a loophole in it. Once
 ArgoCD exists, everything else (ingress-nginx, cert-manager, Kafka, Redis,

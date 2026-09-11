@@ -14,7 +14,7 @@ write a new ADR instead of rewriting an old one; the old one stays as history.
 | [ADR-003](ADR-003-qa-golden-image-source.md) | QA VM Golden Image Source | Platform/Infra | Accepted | — |
 | [ADR-004](ADR-004-qa-kubernetes-distribution-k3s.md) | QA Kubernetes Distribution (k3s, Not kubeadm) | Platform/Infra | Accepted | — |
 | [ADR-005](ADR-005-k3s-traefik-servicelb-disabled.md) | Disable k3s's Bundled Traefik and ServiceLB | Platform/Infra | Accepted | — |
-| [ADR-006](ADR-006-ansible-control-node-and-tooling-placement.md) | Ansible Control Node and Cluster-Admin Tooling Placement | Platform/Infra | Accepted | — |
+| [ADR-006](ADR-006-ansible-control-node-and-helm-kubectl-placement.md) | Ansible Control Node and Helm/kubectl Placement | Platform/Infra | Accepted | — |
 | [ADR-007](ADR-007-ansible-ssh-auth-via-agent.md) | SSH Authentication for Ansible (ssh-agent, Reusing the Existing Key) | Platform/Infra | Accepted | — |
 | [ADR-008](ADR-008-argocd-qa-sizing-and-disabled-components.md) | ArgoCD QA Resource Sizing and Disabled Components | Platform/Infra | Accepted | — |
 | [ADR-009](ADR-009-ingress-nginx-exposure-via-metallb.md) | Expose ingress-nginx via MetalLB, Not NodePort | Platform/Infra | Accepted | — |

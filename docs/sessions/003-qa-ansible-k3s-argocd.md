@@ -44,7 +44,7 @@ what changed and why.
   [`docs/adr/ADR-005-k3s-traefik-servicelb-disabled.md`](../adr/ADR-005-k3s-traefik-servicelb-disabled.md).
 - **ArgoCD installed directly by Ansible via Helm** - the one deliberate
   exception to "ArgoCD owns every workload," since ArgoCD can't bootstrap
-  itself. Tooling placement and QA sizing: [`docs/adr/ADR-006-ansible-control-node-and-tooling-placement.md`](../adr/ADR-006-ansible-control-node-and-tooling-placement.md)
+  itself. Tooling placement and QA sizing: [`docs/adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md`](../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md)
   and [`ADR-008-argocd-qa-sizing-and-disabled-components.md`](../adr/ADR-008-argocd-qa-sizing-and-disabled-components.md).
 - Service mesh (Istio vs. Linkerd) discussed and explicitly deferred -
   not enough services yet to justify the overhead either way; both now

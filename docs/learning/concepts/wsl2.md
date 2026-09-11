@@ -3,7 +3,7 @@
 Notes from setting up the Ansible control node (session 003) - see
 [`docs/runbooks/qa-ansible.md`](../../runbooks/qa-ansible.md) for
 the operational how-to and
-[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-tooling-placement.md)
+[`docs/adr/ADR-006`](../../adr/ADR-006-ansible-control-node-and-helm-kubectl-placement.md)
 for why WSL2 (and specifically Ubuntu on it) was chosen as that control
 node.
 

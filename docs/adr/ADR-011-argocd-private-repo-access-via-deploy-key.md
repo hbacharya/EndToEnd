@@ -2,13 +2,12 @@
 
 ## Context
 
-`hbacharya/EndToEnd` is a private GitHub repository. ArgoCD's `repo-server`
-needs to clone it to read every `Application` manifest and Helm chart this
-project defines - but nothing built in
-[ADR-010](ADR-010-argocd-app-of-apps-structure.md) registered any
-credential for ArgoCD to do that with. This surfaced only when the root
-`Application` was actually applied to the real cluster: it sat at `SYNC
-STATUS: Unknown` indefinitely, unable to clone the repo at all.
+`hbacharya/EndToEnd` is a private GitHub repository. ArgoCD's
+`repo-server` needs to clone it to read every `Application` manifest and
+Helm chart this project defines, but nothing had registered a credential
+for ArgoCD to do that with. This surfaced only when the root `Application`
+was actually applied to the real cluster: it sat at `SYNC STATUS: Unknown`
+indefinitely, unable to clone the repo at all.
 
 ## Decision
 
@@ -17,15 +16,13 @@ just this one repository (a GitHub deploy key is inherently repo-scoped by
 GitHub itself, unlike a personal access token which relies on the person
 creating it to scope it correctly). Concretely:
 
-- A new SSH keypair is generated specifically for this purpose (not the
-  same key already used for Ansible's SSH access to the cluster VMs -
-  different blast radius, different purpose).
+- A new SSH keypair is generated specifically for this purpose - not the
+  same key already used for Ansible's SSH access to the cluster VMs, since
+  the two serve different purposes with a different blast radius.
 - The public half is added as a read-only Deploy Key on the GitHub repo.
 - The private half is stored **only** as a Kubernetes `Secret` in the
   `argocd` namespace, labeled `argocd.argoproj.io/secret-type: repository`
-  - created directly via `kubectl`, never committed to this repo, per
-    `ai/security-standards.md`'s "No secrets, connection strings, or API
-    keys in source control."
+  - created directly via `kubectl`, never committed to this repo.
 - Every `Application` manifest that sources from this repo (`root-app.yaml`,
   `metallb-config.yaml`, `cert-manager-config.yaml`,
   `argocd-ingress.yaml` - anything under `infrastructure/helm/` or
@@ -43,10 +40,9 @@ creating it to scope it correctly). Concretely:
   chosen as the default here because a PAT's scope is whatever the person
   creating it chooses to grant - it's easy to over-scope (e.g. reusing an
   existing broadly-scoped token, or forgetting to limit a new one to a
-  single repo), whereas a deploy key is repo-scoped by construction. Also
-  keeps this project's git-related auth consistently SSH-based (Ansible's
-  cluster access already uses SSH keys - see
-  [ADR-007](ADR-007-ansible-ssh-auth-via-agent.md)).
+  single repo), whereas a deploy key is repo-scoped by construction. It
+  also keeps this project's git-related auth consistently SSH-based,
+  matching how Ansible already accesses the cluster VMs.
 - **Making the repo public.** Would remove the need for any credential at
   all, but is a much bigger decision (this repo's visibility) being made
   for the wrong reason (a build convenience) - out of scope for this ADR
@@ -64,15 +60,14 @@ Positive:
 Negative:
 - One more manually-managed secret that exists only on the cluster
   (`kubectl -n argocd get secrets`), invisible to anyone just reading this
-  repo - a necessary consequence of "no secrets in source control," but
-  worth remembering if the cluster is ever rebuilt from scratch (this step
-  has to be redone; it's not captured by any Ansible role or ArgoCD
+  repo - a necessary consequence of keeping secrets out of source control,
+  but worth remembering if the cluster is ever rebuilt from scratch (this
+  step has to be redone; it's not captured by any Ansible role or ArgoCD
   manifest, deliberately, since automating secret material itself would
   reintroduce the problem this ADR avoids).
 - If the deploy key is ever rotated or revoked on GitHub, ArgoCD's sync
   will silently start failing again the same way it did before this ADR -
-  worth documenting as a first thing to check if `SYNC STATUS: Unknown`
-  ever reappears later.
+  worth checking first if `SYNC STATUS: Unknown` ever reappears later.
 
 ## Status
 
