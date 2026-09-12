@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-007 SSH Authentication for Ansible (ssh-agent, Reusing the Existing Key)
 
 ## Context

@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-001 Repository and Branching Strategy
 
 ## Context

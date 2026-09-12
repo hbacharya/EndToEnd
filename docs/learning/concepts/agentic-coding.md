@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # Agentic coding concepts
 
 Notes on how this project is set up to work with an AI coding agent (Claude

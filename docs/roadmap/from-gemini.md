@@ -1,3 +1,5 @@
+[← Back to roadmap index](README.md)
+
 # Project Roadmap & Wishlist (TODO Tracking Ledger)
 
 A centralized ledger for tracking the implementation, architecture, DevOps plumbing, and agentic workflows for the fullstack project. Check off items as they are implemented or append new ad-hoc ideas below.

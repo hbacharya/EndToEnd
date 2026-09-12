@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # 1. Install Vue (Official) plugin
 # 2. Enable Typescript navigation 
 2.1 Install typescript

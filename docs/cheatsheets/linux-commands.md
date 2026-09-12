@@ -1,3 +1,5 @@
+[← Back to cheatsheets index](README.md)
+
 # Useful Linux commands
 
 Commands actually used while building this project so far - a running

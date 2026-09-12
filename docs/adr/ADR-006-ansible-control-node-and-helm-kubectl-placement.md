@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-006 Ansible Control Node and Helm/kubectl Placement
 
 ## Context

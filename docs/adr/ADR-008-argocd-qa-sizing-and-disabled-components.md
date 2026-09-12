@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-008 ArgoCD QA Resource Sizing and Disabled Components
 
 ## Context

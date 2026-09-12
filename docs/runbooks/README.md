@@ -1,3 +1,5 @@
+[← Back to docs index](../../README.md)
+
 # Runbooks
 
 A runbook is the step-by-step "how to actually run this" doc for one piece
@@ -22,6 +24,7 @@ versa.
 | 3 | [QA k3s Cluster via Ansible](qa-k3s.md) | Bootstrapping k3s onto those VMs |
 | 4 | [QA ArgoCD Bootstrap via Ansible](qa-argocd.md) | Installing ArgoCD onto the cluster |
 | 5 | [QA Platform Ingress](qa-platform-ingress.md) | App-of-Apps root, MetalLB, cert-manager, ingress-nginx, ArgoCD's own UI ingress |
+| 6 | [QA Teardown](qa-teardown.md) | Destroying the whole QA environment (both VMs and everything on them) |
 
 ### LIVE
 

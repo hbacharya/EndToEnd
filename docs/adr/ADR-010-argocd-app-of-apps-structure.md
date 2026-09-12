@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-010 ArgoCD App-of-Apps Structure
 
 ## Context

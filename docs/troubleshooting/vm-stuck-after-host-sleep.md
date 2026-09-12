@@ -1,3 +1,5 @@
+[← Back to troubleshooting index](README.md)
+
 # VM stuck mid-provisioning after a host sleep/power event
 
 **Symptom:** a VM shows as "Shutting down" indefinitely in Hyper-V Manager,

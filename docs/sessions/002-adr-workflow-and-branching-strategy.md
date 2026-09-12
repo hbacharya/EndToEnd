@@ -1,3 +1,5 @@
+[← Back to session index](README.md)
+
 # Session 002: Branching Strategy, Deployment Promotion, and the ADR Workflow
 
 | Date | Tool |

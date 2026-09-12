@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # WSL2 concepts
 
 Notes from setting up the Ansible control node (session 003) - see

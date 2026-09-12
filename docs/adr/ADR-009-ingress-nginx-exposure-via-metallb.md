@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-009 Expose ingress-nginx via MetalLB, Not NodePort
 
 ## Context

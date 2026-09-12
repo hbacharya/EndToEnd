@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-002 Deployment Promotion via a Separate GitOps Repository
 
 ## Context

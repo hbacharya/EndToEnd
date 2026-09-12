@@ -1,3 +1,5 @@
+[← Back to docs index](../../README.md)
+
 # Troubleshooting
 
 Symptom-first entries for problems actually hit while running this project -

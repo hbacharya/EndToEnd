@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # How to inspect/edit a VHD/VHDX disk image from Windows
 
 Quick recipe for looking inside (or editing) a Linux VM's disk image without

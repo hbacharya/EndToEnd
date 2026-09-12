@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # How to run an effective Claude Code session
 
 Distilled from feedback after the first real agentic session (building

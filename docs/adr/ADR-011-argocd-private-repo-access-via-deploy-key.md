@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-011 ArgoCD Private Repo Access via SSH Deploy Key
 
 ## Context

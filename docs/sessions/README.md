@@ -1,3 +1,5 @@
+[← Back to docs index](../../README.md)
+
 # Session Notes
 
 A session note is a short record of one focused agentic coding session —

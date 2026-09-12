@@ -1,3 +1,5 @@
+[← Back to session index](README.md)
+
 # Session 006: ADR-004 to ADR-011 — Review and Simplification Pass
 
 | Date | Tool |

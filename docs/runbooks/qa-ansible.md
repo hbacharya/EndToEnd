@@ -1,3 +1,5 @@
+[← Back to runbook index](README.md)
+
 # Runbook: QA Ansible Control Node Setup
 
 Sets up the Ansible control node itself - the one-time environment prep

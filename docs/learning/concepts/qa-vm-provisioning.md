@@ -1,3 +1,5 @@
+[← Back to learning index](../README.md)
+
 # QA VM Provisioning
 
 How the QA k3s VMs actually come into existence, and the Windows/Hyper-V/cloud-init

@@ -1,3 +1,5 @@
+[← Back to troubleshooting index](README.md)
+
 # Stale `hyperv_iso_image` temp file after a failed create
 
 **Symptom:** `terraform apply` fails on a `hyperv_iso_image` resource,

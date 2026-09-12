@@ -1,3 +1,5 @@
+[← Back to ADR index](README.md)
+
 # ADR-005 Disable k3s's Bundled Traefik and ServiceLB
 
 ## Context

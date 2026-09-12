@@ -1,3 +1,5 @@
+[← Back to troubleshooting index](README.md)
+
 # Case study: the Azure datasource restriction
 
 This was the actual root cause behind a multi-hour debugging session (wrong
