@@ -784,3 +784,66 @@ slow-starting app has finished initializing.
 - Combine with a `--field-selector` when waiting across many Pods at
   once, to exclude ones (like completed Jobs, above) that were never
   going to satisfy the condition in the first place.
+
+## Control Plane
+
+The cluster's "brain" - a set of components that make global decisions
+and keep the cluster's actual state matching what you've declared, as
+distinct from Nodes (the "muscle" that actually runs Pods).
+
+### ▸ API server
+
+The single front door to the entire cluster - every `kubectl` command,
+every other control plane component, everything goes through it.
+
+- `kube-apiserver` is a REST API (JSON/YAML) that validates and stores
+  every object covered in this doc (Pods, Services, Deployments, all of
+  it). It has no business logic of its own (e.g. "keep 3 replicas
+  running") - it just accepts, validates, stores, and serves objects for
+  other components to read and watch.
+
+### ▸ etcd
+
+The cluster's actual database - a distributed, consistent key-value
+store holding every object's current state.
+
+- This is the real source of truth; the API server is just the front
+  door to it. Nothing else - not the scheduler, not any controller -
+  talks to etcd directly; everything goes through the API server.
+
+### ▸ Scheduler
+
+Decides *which Node* a newly-created Pod should run on.
+
+- `kube-scheduler` factors in resource requests/limits, taints/
+  tolerations, and affinity/anti-affinity - the exact concepts already
+  covered above. It only makes the decision; the kubelet on the chosen
+  Node is what actually starts the container.
+
+### ▸ Controller manager
+
+Runs the actual controllers behind ReplicaSet, Deployment, Job, and
+everything else covered in "Types of Workloads."
+
+- `kube-controller-manager` packages many separate control loops (one
+  per object type) into a single process for efficiency - each one
+  follows the same reconciliation pattern below.
+
+### ▸ The reconciliation loop
+
+The general pattern behind almost everything covered so far in this
+document, not a separate mechanism per object type.
+
+- Every controller follows the same basic loop: **watch** the current
+  state (via the API server), **compare** it to the desired state (what
+  you declared, e.g. `spec.replicas: 3`), and **act** to close any gap -
+  repeated continuously, forever, not just once.
+- This is the exact mechanism behind ReplicaSet ("count dropped below 3,
+  create one"), Deployment (a rolling update as a sequence of these
+  reconciliations), HPA ("current CPU vs. target CPU, adjust replicas"),
+  and `kube-proxy` keeping its routing rules in sync with EndpointSlice.
+- This is also why Kubernetes is described as **declarative**: you state
+  the desired end result (`spec`), not the steps to get there - the
+  reconciliation loop figures out, and continuously re-applies, whatever
+  steps are needed, including recovering automatically from unexpected
+  changes (someone manually deleting a Pod, a Node dying, etc.).
