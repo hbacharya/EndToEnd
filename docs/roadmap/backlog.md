@@ -102,13 +102,16 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 
 ## Kubernetes platform (general)
 - [ ] Namespaces, resource limits/requests
-- [ ] API Gateway routing strategy
+- [ ] API Gateway routing strategy (e.g. Ocelot, since it's built for
+      ASP.NET Core) - routing, auth, rate limiting, request aggregation
+      for external clients hitting our APIs
 - [x] cert-manager for TLS (self-signed `ClusterIssuer` per deployment
       standards) - **done this session, QA**
-- [ ] Service mesh (Linkerd or Istio) - stretch, once everything else is
-      stable and there are enough services for mesh features (mTLS, traffic
-      shaping, mesh-level observability) to actually pay off; not needed for
-      today's 2-service (`todo-api`, `todo-worker`) scale
+- [ ] Service mesh (Linkerd / Istio / Envoy) - try mesh features (mTLS,
+      traffic shaping, mesh-level observability). Also try the way to
+      handle re-routing an in-flight request that fails mid-processing
+      (e.g. its Pod crashes) - something a plain Kubernetes
+      Service/LoadBalancer cannot do on its own.
 
 ## GitOps (ArgoCD)
 - [x] Install ArgoCD (QA) - **done session 003**; LIVE still pending
@@ -139,6 +142,9 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 ## Observability
 - [ ] OpenTelemetry instrumentation (API + worker + frontend)
 - [ ] OpenSearch for logs/traces
+- [ ] Prometheus for metrics - pairs with Grafana dashboards below, and
+      needed for HPA on custom/richer metrics beyond what metrics-server
+      alone provides
 - [ ] Grafana dashboards
 - [ ] Distributed tracing, structured logs correlated with OTel trace IDs
 
