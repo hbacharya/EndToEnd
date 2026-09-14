@@ -21,7 +21,7 @@ LIVE:
   - LIVE: creates the EKS cluster, VPC, node groups, and IAM via the AWS provider.
 - Ansible configures the QA VM(s) only, after Terraform creates them: installs k3s (multi-node), joins nodes into a cluster, and bootstraps ArgoCD onto it. Not used for LIVE — EKS manages its own nodes, and ArgoCD there is bootstrapped by Terraform instead.
 - ArgoCD owns every workload deployment after bootstrap, on both environments: the three apps, Kafka, Redis, OpenSearch, cert-manager, ingress. GitOps-managed. Terraform and Ansible never touch workloads once ArgoCD is installed — they only ever install ArgoCD itself.
-- Helm is the only packaging format for workloads (apps and third-party services alike). No Kustomize — do not add kustomize manifests; `infrastructure/kustomize/` is unused for now. We can consider it for later use (thinking to use Helm for public images while Kustomize for application's images). 
+- Helm packages public/vendor workloads only (ArgoCD itself, cert-manager, ingress-nginx, MetalLB, Kafka/Redis/OpenSearch). Kustomize packages this project's own application workloads (the three `todo-*` apps) — a base plus per-environment overlays under `infrastructure/kustomize/`. Each resource is owned by exactly one of the two tools, never both.
 
 ## Build Once, Deploy Many
 
@@ -56,7 +56,8 @@ LIVE:
 - `infrastructure/terraform/environments/{qa,live}` — environment-specific Terraform root modules.
 - `infrastructure/terraform/modules` — reusable modules (Hyper-V VM, EKS cluster).
 - `infrastructure/ansible` — playbooks/roles for QA VM configuration (k3s install, ArgoCD bootstrap).
-- `infrastructure/helm/todo-{api,ui,worker}` — one Helm chart per app, with `values-qa.yaml` / `values-live.yaml`.
-- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests. Once ADR-002 is implemented, these point at the separate gitops repo rather than this repo's Helm values.
-- `infrastructure/kubernetes` — raw manifests for cluster-level prerequisites not owned by an ArgoCD-managed Helm release, if any arise.
-- `todo-gitops` (separate repository, not yet created — see ADR-002) — per-environment Helm values (`qa/values.yaml`, `live/values.yaml`) and the ArgoCD Application manifests that consume them; written to only by CI/automation.
+- `infrastructure/helm/<name>` — one Helm chart per public/vendor workload, with `values-qa.yaml` / `values-live.yaml`.
+- `infrastructure/kustomize/todo-{api,ui,worker}` — one Kustomize base plus `overlays/{qa,live}` per app.
+- `infrastructure/argocd/{applications,projects}` — ArgoCD Application/Project manifests. Once ADR-002 is implemented, these point at the separate gitops repo rather than this repo's Helm values/Kustomize overlays.
+- `infrastructure/kubernetes` — raw manifests for cluster-level prerequisites not owned by an ArgoCD-managed Helm release or Kustomize overlay, if any arise.
+- `todo-gitops` (separate repository, not yet created — see ADR-002) — per-environment Helm values and Kustomize overlays, and the ArgoCD Application manifests that consume them; written to only by CI/automation.

@@ -97,8 +97,11 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       session**
 - [x] MetalLB for `LoadBalancer`-type Service IPs (QA) - **done this
       session**
-- [ ] Decide Helm vs. Kustomize (standards already say Helm-only - apply
-      consistently)
+- [ ] Kustomize for this project's own app deployment (todo-api/ui/worker) -
+      base + per-environment overlays under `infrastructure/kustomize/`;
+      Helm stays for public/vendor charts (ArgoCD itself, cert-manager,
+      ingress-nginx, MetalLB, and Kafka/Redis/OpenSearch later). Decision
+      made (see `ai/deployment-standards.md`'s Tooling Boundaries).
 
 ## Kubernetes platform (general)
 - [ ] Namespaces, resource limits/requests
@@ -194,6 +197,15 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       unpinned (`helm upgrade --install argocd argo/argo-cd`, no
       `--version`) - an existing gap from session 003, not introduced this
       session, but worth closing along with these for consistency.
+- [ ] **Nice to have: mirror/vendor third-party Helm charts** (ArgoCD,
+      cert-manager, ingress-nginx, MetalLB) into our own repo or an
+      internal registry, instead of always referencing the upstream chart
+      repo live. A pinned `targetRevision` only pins a version *string* -
+      nothing stops an upstream repo from serving different content under
+      that same version (mistake, or a compromised upstream), which
+      `selfHeal` would then apply automatically with no review. Mirroring
+      also removes the dependency on reaching public chart-index domains
+      from LIVE. Not urgent; revisit before LIVE is built out for real.
 
 ## Todo application features (sample domain)
 - [ ] Create / update / delete / complete Todo

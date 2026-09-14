@@ -785,6 +785,24 @@ slow-starting app has finished initializing.
   once, to exclude ones (like completed Jobs, above) that were never
   going to satisfy the condition in the first place.
 
+## Custom Resource Definition (CRD)
+
+How Kubernetes lets you add your own resource types to its API, beyond
+the built-in ones covered above (Pod, Service, Deployment, ...).
+
+- Installing a CRD teaches the API server about a brand-new `kind` -
+  from then on, that custom type works exactly like a built-in one:
+  `kubectl apply`/`get`/`watch` all just work on it.
+- A CRD only defines the *shape* of the new resource (its schema) -
+  something still has to actually act on instances of it. That's a
+  **controller**: it watches objects of that custom kind and reconciles
+  them, the same watch/compare/act loop as any built-in controller (see
+  "The reconciliation loop" below).
+- Example: `kind: Application` (ArgoCD) isn't a built-in Kubernetes
+  resource - it's a CRD that ArgoCD installs, backed by ArgoCD's own
+  controller watching it. The same is true of cert-manager's
+  `Certificate` and MetalLB's `IPAddressPool`.
+
 ## Control Plane
 
 The cluster's "brain" - a set of components that make global decisions
