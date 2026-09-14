@@ -20,6 +20,7 @@ there").
 | [004](004-qa-platform-ingress.md) | Claude Code | Authored (not yet applied) MetalLB, cert-manager, and ingress-nginx as ArgoCD Applications, an App-of-Apps root split by category, and an ingress for ArgoCD's own UI at `argocd-qa.local`; added ADR-009/ADR-010. |
 | [005](005-qa-vm-provisioning-review-refactor.md) | Claude Code | Reviewed ADR-001-003, swapped ADR-002/003 numbering, added Category/Superseded-By columns to the ADR index, merged three concept docs into `qa-vm-provisioning.md`, rewrote `terraform.md` with grounded examples, split runbook "known gotchas" into code comments + a new `docs/troubleshooting/` folder, and added a documentation index to the root `README.md`. |
 | [006](006-adr-004-to-011-review-pass.md) | Claude Code | Reviewed and simplified ADR-004 through ADR-011: trimmed unnecessary context/references, grouped multi-part decisions, corrected a factual error in ADR-006 (kubectl is bundled with k3s, not separately installed) and renamed its file accordingly. |
+| [007](007-docs-navigation-and-kubernetes-concepts.md) | Claude Code | Added back-to-index navigation links across `docs/`, added a destroy-only `qa-teardown.md` runbook, and rebuilt `docs/learning/concepts/kubernetes.md` into a full interactive reference (Control Plane, Workloads, Service/Ingress networking, Storage, ConfigMap/Secret, scheduling, autoscaling, probes) driven by iterative Q&A. |
 
 Add a row here whenever a new session note is added, in the same change.
 
