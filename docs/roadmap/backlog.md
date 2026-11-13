@@ -38,7 +38,7 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 
 ## Backend (ASP.NET Core API)
 - [x] Clean Architecture layering (Domain / Application / Infrastructure / API)
-- [ ] CQRS via MediatR
+- [ ] CQRS (command/query separation) (nice to have, not mandatory)
 - [ ] FluentValidation configured
 - [ ] Structured logging
 - [ ] API versioning
@@ -72,6 +72,17 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Integration tests (`WebApplicationFactory`, Testcontainers)
 - [ ] Frontend component tests
 - [ ] Playwright end-to-end UI tests
+- [ ] Mutation testing (Stryker.NET for backend, StrykerJS for frontend) -
+      deliberately injects small bugs into the code (e.g. flips `>` to `>=`)
+      and checks that at least one test fails, proving the tests actually
+      catch defects rather than merely executing lines.
+- [ ] Property-based testing (CsCheck) - instead of hand-picked examples,
+      states a rule that must always hold (e.g. "completing a Todo twice is
+      the same as once") and checks it against many generated random inputs,
+      shrinking any failure to the smallest failing case.
+- [ ] Snapshot testing (Verify) - saves a complex output (API response JSON,
+      `ProblemDetails`, emitted Kafka event) to a reviewed `.verified` file,
+      and fails the test when the output later differs from it.
 
 ## API quality & documentation
 - [ ] OpenAPI/Swagger with example requests/responses
@@ -105,9 +116,11 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 
 ## Kubernetes platform (general)
 - [ ] Namespaces, resource limits/requests
-- [ ] API Gateway routing strategy (e.g. Ocelot, since it's built for
-      ASP.NET Core) - routing, auth, rate limiting, request aggregation
-      for external clients hitting our APIs
+- [ ] Nice to have: API Gateway routing strategy - choose between Ocelot
+      and YARP (Microsoft's reverse proxy, MIT, actively maintained), both
+      built for ASP.NET Core - routing, auth, rate limiting, request
+      aggregation for external clients hitting our APIs. Not strictly needed
+      while there is one public API behind ingress-nginx.
 - [x] cert-manager for TLS (self-signed `ClusterIssuer` per deployment
       standards) - **done this session, QA**
 - [ ] Service mesh (Linkerd / Istio / Envoy) - try mesh features (mTLS,
@@ -138,6 +151,18 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] SAST (SonarQube or Snyk) in CI
 - [ ] Dependency scanning (Dependabot or similar)
 - [ ] Container image vulnerability scanning (e.g. Trivy)
+- [ ] Nice to have: try Docker Scout (`docker scout cves`) as a local image check
+      alongside Trivy - already covered by the existing Docker Pro plan
+- [ ] Nice to have: if images are ever pushed to AWS ECR (e.g. for EKS), scan
+      them there too - ECR basic scanning (free), Amazon Inspector enhanced
+      scanning (paid, per image - nice to have only), or Trivy against the ECR image
+- [ ] Nice to have: GHCR has no built-in vulnerability scanning, so scan in the
+      GitHub Actions workflow before pushing (Trivy/Grype action); optionally
+      add Dependabot for Dockerfile base-image updates
+- [ ] Nice to have: in-cluster scanning of deployed workloads - Trivy Operator
+      (free; continuously scans running images, reports as Kubernetes resources
+      and Prometheus metrics for Grafana); optionally Kyverno to block
+      unscanned/unsigned images at admission (cosign signatures/attestations)
 - [ ] Basic OWASP checks as part of the build
 - [ ] Secrets management (k8s Secrets -> Vault/AWS Secrets Manager later)
 - [ ] Security headers, auth audit review
@@ -149,7 +174,26 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       needed for HPA on custom/richer metrics beyond what metrics-server
       alone provides
 - [ ] Grafana dashboards
+- [ ] Alerting / notifications for critical errors - Grafana Alerting (or
+      Prometheus Alertmanager) with email as a contact point (e.g. high 5xx
+      rate, pod crash-looping, Kafka consumer lag), plus OpenSearch alerting
+      for log-based triggers. Use Mailpit as a local fake SMTP server for
+      testing; a real SMTP relay (free tier) only if real emails are wanted.
+      Optional extra channels: Slack/Discord/Teams webhooks, and ArgoCD
+      Notifications for deploy/sync-failure events (currently disabled).
 - [ ] Distributed tracing, structured logs correlated with OTel trace IDs
+
+## Resilience
+- [ ] Resilience policies for outbound calls (API -> DB/Redis/Kafka, worker
+      -> API) - timeouts, retries with backoff + jitter, circuit breaker,
+      bulkhead, via `Microsoft.Extensions.Http.Resilience` (built on Polly,
+      both free/MIT)
+- [ ] Idempotent Kafka consumers + dead-letter topic for poison messages
+- [ ] Graceful degradation (e.g. serve from DB if Redis is down)
+- [ ] Kubernetes self-healing basics - liveness/readiness/startup probes,
+      PodDisruptionBudgets, graceful shutdown
+- [ ] Nice to have: chaos testing (e.g. Chaos Mesh, free/open source - kill
+      pods, inject latency) to verify the above actually works
 
 ## Distributed configuration & feature management
 - [ ] Environment configuration strategy, ConfigMaps

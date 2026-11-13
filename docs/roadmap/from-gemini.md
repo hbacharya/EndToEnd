@@ -27,7 +27,7 @@ A centralized ledger for tracking the implementation, architecture, DevOps plumb
 
 ## 3. Backend Development (ASP.NET Core API)
 - [ ] Scaffold ASP.NET Core Web API (.NET 8/9) following Clean Architecture (Domain, Application, Infrastructure, API).
-- [ ] Implement CQRS pattern using MediatR for clean command/query separation.
+- [ ] Implement CQRS pattern for clean command/query separation (nice to have, not mandatory).
 - [ ] Integrate Entity Framework Core (EF Core) with SQLite for fast local development and testing.
 - [ ] Plan database provider migration path from SQLite to PostgreSQL / SQL Server for cluster deployments.
 - [ ] Package ASP.NET Core API using a multi-stage Dockerfile (chiseled/non-root base images).

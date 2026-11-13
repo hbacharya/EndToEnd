@@ -32,6 +32,7 @@ Authentication: OAuth 2.0, OpenID Connect
 - Every API endpoint must return standard ProblemDetails for errors; never leak stack traces or internal exception details.
 - Validate all user input; never build SQL via string concatenation.
 - Every Dockerfile must support immutable image builds for "Build Once, Deploy Many".
+- Never run `git commit`, even if asked to wrap up or a commit seems due. The developer makes all commits; leave changes uncommitted.
 
 ---
 
