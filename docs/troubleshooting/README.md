@@ -19,5 +19,6 @@ rather than trying to front-load every possible failure.
 | `terraform apply` fails with a `hyperv_iso_image` "already exists" error on retry | [`stale-hyperv-iso-image-temp-file.md`](stale-hyperv-iso-image-temp-file.md) - leftover debris from a previous failed create |
 | A VM is stuck "Shutting down" and won't respond to `Remove-VM` | [`vm-stuck-after-host-sleep.md`](vm-stuck-after-host-sleep.md) - the host slept/shut down mid-`apply` |
 | SSH refuses a key, or Ansible silently drops its config, read from `/mnt/c` | [`wsl2-mnt-c-world-writable.md`](wsl2-mnt-c-world-writable.md) - WSL2's default Windows-drive mount permissions |
+| A `*.local` QA site that worked before now shows "Your connection is not private" | [`lab-ca-renewed-browser-warning.md`](lab-ca-renewed-browser-warning.md) - the lab CA was renewed with a new key |
 
 Add a row here whenever a new entry is added, in the same change.

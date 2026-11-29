@@ -59,6 +59,11 @@ requests a fresh one well before it arrives, with no manual step.
 - The same `Secret` is updated in place - no new `Certificate` object
   needed. This is what "rotation" (see `tls.md`) looks like in practice
   here.
+- **Renewing a CA can break trust:** by default a renewal also creates a new
+  key, so machines that imported the old CA stop trusting it. Our lab CA
+  therefore lasts 10 years and keeps its key (`rotationPolicy: Never`). The
+  trade-off: if that key leaks, it stays trusted until you replace the CA and
+  remove it from each machine.
 
 ### ▸ Attaching
 
