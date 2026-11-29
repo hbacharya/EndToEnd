@@ -19,7 +19,7 @@ I am trying to learn and practice fullstack developement using following things 
 - TDD (unit testing, integration testing of both frontend and backend)
 - Automated UI testing using playwrite
 - CI/CD and blue green deployment as I add new feature. Use build once deploy many.
-- SAST (use some free options like sonar cube or snyc)
+- SAST tool (use some free options)
 - Basic OWASP security testing (add part of build process)
 - I can also keep local build tool like teamcity if required.
 - Software design document and Architecture documentation. Use diagraming like mermaid.

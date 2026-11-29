@@ -1,3 +1,4 @@
+using ToDo.Api.Health;
 using ToDo.Application.Services;
 using ToDo.Infrastructure;
 
@@ -31,6 +32,8 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 // Register application services
 builder.Services.AddScoped<IToDoService, ToDoService>();
 
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -42,5 +45,6 @@ app.UseHttpsRedirection();
 app.UseCors("DefaultCors");
 
 app.MapControllers();
+app.MapHealthEndpoints();
 
 await app.RunAsync();

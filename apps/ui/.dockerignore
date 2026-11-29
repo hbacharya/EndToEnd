@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+test-results/
+playwright-report/
+.vscode/
+.eslintcache
+**/*.tsbuildinfo
+**/*.log
+
+# Environment files would bake environment-specific values into the image.
+.env
+.env.*
+*.local
+
+Dockerfile
+.dockerignore

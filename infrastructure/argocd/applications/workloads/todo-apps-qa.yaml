@@ -1,0 +1,25 @@
+# Points ArgoCD at the Application manifests for the todo-* apps, which live in
+# the separate todo-gitops repository - see
+# docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md.
+# Sync-wave 3: the apps need cert-manager's ClusterIssuer and the ingress class
+# from the platform waves before them.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: todo-apps-qa
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:hbacharya/todo-gitops.git
+    targetRevision: main
+    path: argocd/qa
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -16,9 +16,9 @@ async function load() {
   error.value = null
   try {
     todos.value = await getTodos(controller.signal)
-  } catch (e: any) {
-    if (e?.name === 'AbortError') return
-    error.value = e?.message || String(e)
+  } catch (e: unknown) {
+    if (e instanceof Error && e.name === 'AbortError') return
+    error.value = e instanceof Error ? e.message : String(e)
   } finally {
     loading.value = false
   }

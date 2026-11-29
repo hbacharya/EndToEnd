@@ -3,8 +3,8 @@
 # `.disabled` suffix, which stops GitHub from scanning it at all (only
 # `.github/workflows/*.yml`/`*.yaml` files, flat, are recognized).
 #
-# Re-enable by filling in real content once the promotion mechanism is
-# actually built (see docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md,
-# status Pending) and renaming back to `deploy.yml`.
+# QA promotion is part of ci.yml. This file is for the manually approved LIVE
+# promotion (see docs/adr/ADR-002-deployment-promotion-via-gitops-repo.md), which
+# is not built yet: fill in real content and rename back to `deploy.yml`.
 
 name: Deploy

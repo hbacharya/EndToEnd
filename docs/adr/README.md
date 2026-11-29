@@ -3,9 +3,10 @@
 # Architecture Decision Records
 
 This folder records significant architecture/process decisions and the reasoning behind
-them. Once written, an ADR's Context/Decision/Consequences are never edited to reflect a
-later change of mind — only its `Status` line changes. If a decision needs to change,
-write a new ADR instead of rewriting an old one; the old one stays as history.
+them. While an ADR is Proposed or Pending, it can be edited in place. Once it is
+Accepted, its Context/Decision/Consequences are never edited to reflect a later change
+of mind — only its `Status` line changes. If an accepted decision needs to change, write
+a new ADR instead of rewriting the old one; the old one stays as history.
 
 ## Index
 
@@ -22,7 +23,6 @@ write a new ADR instead of rewriting an old one; the old one stays as history.
 | [ADR-009](ADR-009-ingress-nginx-exposure-via-metallb.md) | Expose ingress-nginx via MetalLB, Not NodePort | Platform/Infra | Accepted | — |
 | [ADR-010](ADR-010-argocd-app-of-apps-structure.md) | ArgoCD App-of-Apps Structure | Platform/Infra | Accepted | — |
 | [ADR-011](ADR-011-argocd-private-repo-access-via-deploy-key.md) | ArgoCD Private Repo Access via SSH Deploy Key | Platform/Infra | Accepted | — |
-
 Add a row here whenever a new ADR is added (with its Category), and update the Status
 column — plus the Superseded By column and a strikethrough on the Title — whenever an
 ADR is superseded, in the same change, not as a follow-up.
@@ -59,6 +59,8 @@ superseded.
   abandoned without a direct replacement.
 
 ## Changing a decision
+
+These steps apply to an Accepted ADR. Edit a Proposed or Pending one directly.
 
 1. Write a new ADR (next sequential number — numbers are never reused or renumbered).
    Its Context should explain the concrete problem that showed up with the old decision;

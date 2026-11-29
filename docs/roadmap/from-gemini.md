@@ -57,7 +57,7 @@ A centralized ledger for tracking the implementation, architecture, DevOps plumb
 ## 6. Authentication, Security & DevSecOps
 - [ ] Implement OAuth2 and OpenID Connect (OIDC) authentication flows (Keycloak or standard IdentityServer).
 - [ ] Secure ASP.NET Core API endpoints using JWT Bearer token validation.
-- [ ] Integrate Static Application Security Testing (SAST) using SonarQube or Snyk in CI pipelines.
+- [ ] Integrate a Static Application Security Testing (SAST) tool in CI pipelines.
 - [ ] Embed automated OWASP security dependency vulnerability checks into the build pipeline.
 - [ ] Implement enterprise Secret Management (External Secrets Operator syncing from AWS Secrets Manager / Vault / Sealed Secrets).
 

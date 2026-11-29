@@ -226,8 +226,8 @@ described in [`qa-argocd.md`](qa-argocd.md#verifying-it-worked--logging-in).
 ## Not yet done
 
 - Custom ArgoCD `AppProject`s - deferred, see ADR-010.
-- Kafka, Redis, OpenSearch, and the three `todo-*` apps -
-  `infrastructure/argocd/applications/workloads/` is still empty; each
-  gets its own `Application` manifest once actually ready to deploy.
+- Kafka, Redis, OpenSearch and the worker app - each gets its own
+  `Application` manifest once actually ready to deploy. For `todo-api` and
+  `todo-ui`, see [QA Todo Apps](qa-apps.md).
 - `values-live.yaml` for any of today's new charts - LIVE (EKS) doesn't
   exist yet.

@@ -1,8 +1,12 @@
 import { test, expect } from '@playwright/test'
 
-// See here how to get started:
-// https://playwright.dev/docs/intro
-test('visits the app root url', async ({ page }) => {
+test('shows the todos returned by the API', async ({ page }) => {
+  await page.route('**/api/todos', (route) =>
+    route.fulfill({ json: [{ id: '1', title: 'Mocked todo' }] }),
+  )
+
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText('You did it!')
+
+  await expect(page.locator('h1')).toHaveText('ToDo UI')
+  await expect(page.getByRole('cell', { name: 'Mocked todo' })).toBeVisible()
 })

@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+tests/
+
+# Local-development settings must never ship in the image.
+**/appsettings.Development.json
+
+Dockerfile
+.dockerignore
