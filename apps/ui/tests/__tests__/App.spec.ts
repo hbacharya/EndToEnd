@@ -1,11 +1,18 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 
-import { mount } from '@vue/test-utils'
-import App from '../App.vue'
+import { flushPromises, mount } from '@vue/test-utils'
+import App from '../../src/App.vue'
+
+vi.mock('../../src/services/api', () => ({
+  getTodos: vi.fn().mockResolvedValue([{ id: '1', title: 'Mocked todo' }]),
+}))
 
 describe('App', () => {
-  it('mounts renders properly', () => {
+  it('renders the heading and the todos returned by the API', async () => {
     const wrapper = mount(App)
-    expect(wrapper.text()).toContain('You did it!')
+    await flushPromises()
+
+    expect(wrapper.find('h1').text()).toBe('ToDo UI')
+    expect(wrapper.text()).toContain('Mocked todo')
   })
 })

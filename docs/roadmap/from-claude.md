@@ -28,7 +28,7 @@ don't stop to organize, just capture them.
 ## CI/CD
 - [ ] GitHub Actions pipeline: build once, deploy many
 - [ ] Blue-green deployment strategy
-- [ ] SAST integration (SonarQube or Snyk)
+- [ ] SAST tool integration
 - [ ] Container image scanning (e.g. Trivy)
 - [ ] Basic OWASP security checks as part of the build
 - [ ] Decide if a local build tool (TeamCity) is actually needed

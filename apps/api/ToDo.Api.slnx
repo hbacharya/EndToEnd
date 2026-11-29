@@ -6,6 +6,7 @@
         <Project Path="src/ToDo.Infrastructure/ToDo.Infrastructure.csproj"/>
     </Folder>
     <Folder Name="/tests/">
+        <Project Path="tests/ToDo.Api.Tests/ToDo.Api.Tests.csproj"/>
         <Project Path="tests/ToDo.Application.Tests/ToDo.Application.Tests.csproj"/>
     </Folder>
 </Solution>

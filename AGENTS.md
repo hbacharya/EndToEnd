@@ -32,7 +32,9 @@ Authentication: OAuth 2.0, OpenID Connect
 - Every API endpoint must return standard ProblemDetails for errors; never leak stack traces or internal exception details.
 - Validate all user input; never build SQL via string concatenation.
 - Every Dockerfile must support immutable image builds for "Build Once, Deploy Many".
-- Never run `git commit`, even if asked to wrap up or a commit seems due. The developer makes all commits; leave changes uncommitted.
+- Never run `git commit` or `git push`, or create pull requests, even if asked to wrap up or a commit seems due. The developer handles all commits and pull requests; leave changes uncommitted.
+- Never access the output of any tool whose license terms do not permit AI use; if in doubt, avoid it. This covers every route, including MCP, web APIs, web pages, scan or build output, and pasted results.
+- Verify a tool's license terms before setting up any automated hook or workflow that uses it.
 
 ---
 

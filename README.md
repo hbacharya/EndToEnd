@@ -8,6 +8,7 @@ and [`ai/`](ai/). Everything else is under `docs/`:
 | Folder | Covers |
 | --- | --- |
 | [`docs/adr/`](docs/adr/README.md) | Architecture Decision Records — the decisions made and why. |
+| [`docs/architecture/`](docs/architecture/README.md) | How the system fits together, with diagrams. |
 | [`docs/runbooks/`](docs/runbooks/README.md) | Step-by-step "how to actually run this" for each piece of infrastructure. |
 | [`docs/sessions/`](docs/sessions/README.md) | Notes from significant agentic coding sessions — the journey behind a decision or a piece of infrastructure. |
 | [`docs/roadmap/`](docs/roadmap/README.md) | The consolidated backlog, and how the plan evolved across earlier drafts. |

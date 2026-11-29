@@ -34,7 +34,7 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Routing structure
 - [ ] Basic CSS/styling pass, accessibility pass
 - [ ] Component tests (Vitest / Vue Test Utils)
-- [ ] Multi-stage Dockerfile (Nginx runtime)
+- [x] Multi-stage Dockerfile (Nginx runtime, non-root)
 
 ## Backend (ASP.NET Core API)
 - [x] Clean Architecture layering (Domain / Application / Infrastructure / API)
@@ -43,7 +43,7 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Structured logging
 - [ ] API versioning
 - [ ] OpenAPI/Swagger docs
-- [ ] Multi-stage Dockerfile (non-root, chiseled base image)
+- [x] Multi-stage Dockerfile (non-root, chiseled base image)
 
 ## Data layer
 - [ ] EF Core + SQLite
@@ -87,10 +87,12 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 ## API quality & documentation
 - [ ] OpenAPI/Swagger with example requests/responses
 - [ ] Standard error handling (`ProblemDetails`)
-- [ ] Health endpoints
+- [ ] Rate limiting on the public API
+- [x] Health endpoints (`/health/live`, `/health/ready`; no dependency checks yet)
 
 ## Containerization
-- [ ] Dockerize API, UI, worker (multi-stage, non-root)
+- [/] Dockerize API, UI, worker (multi-stage, non-root) - API and UI done; the
+      worker does not exist yet
 - [ ] Docker Compose for local dev
 
 ## QA infrastructure (Hyper-V / Terraform / k3s)
@@ -108,13 +110,15 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       session**
 - [x] MetalLB for `LoadBalancer`-type Service IPs (QA) - **done this
       session**
-- [ ] Kustomize for this project's own app deployment (todo-api/ui/worker) -
-      base + per-environment overlays under `infrastructure/kustomize/`;
-      Helm stays for public/vendor charts (ArgoCD itself, cert-manager,
-      ingress-nginx, MetalLB, and Kafka/Redis/OpenSearch later). Decision
-      made (see `ai/deployment-standards.md`'s Tooling Boundaries).
+- [/] Kustomize for this project's own app deployment (todo-api/ui/worker) -
+      base + QA overlays in `todo-gitops`
+      ([`ADR-002`](../adr/ADR-002-deployment-promotion-via-gitops-repo.md)) for API
+      and UI, not yet verified on the cluster; see
+      [`qa-apps.md`](../runbooks/qa-apps.md)
 
 ## Kubernetes platform (general)
+- [ ] Replace ingress-nginx: the upstream project announced its retirement, with
+      releases ending March 2026
 - [ ] Namespaces, resource limits/requests
 - [ ] Nice to have: API Gateway routing strategy - choose between Ocelot
       and YARP (Microsoft's reverse proxy, MIT, actively maintained), both
@@ -134,23 +138,31 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       (EKS is temporary/on-demand - see `ai/deployment-standards.md`'s
       "Environments" section)
 - [x] App-of-apps / application manifests (QA) - root `Application` +
-      `platform`/`workloads` split - **done this session**; `workloads/`
-      still empty until Kafka/Redis/OpenSearch/the apps are ready
-- [ ] Auto-deploy to QA on CI completion
+      `platform`/`workloads` split - **done this session**; Kafka, Redis and
+      OpenSearch still to be added
+- [/] Auto-deploy to QA on CI completion - built, awaiting its first run
 - [ ] Gated manual approval for LIVE promotion
+- [ ] Restrict the `todo-*` Applications with an `AppProject` (namespace and
+      resource kinds), since write access to `todo-gitops` controls what ArgoCD
+      deploys - revisits ADR-010
 
 ## CI/CD
-- [ ] GitHub Actions: build once, deploy many
-- [ ] Lint, SAST, unit/integration tests, Playwright in CI before publish
+- [/] GitHub Actions: build once, deploy many - built, awaiting its first run
+- [/] Lint, SAST, unit/integration tests, Playwright in CI before publish - lint
+      and tests done; SAST and Playwright still to do
 - [ ] Immutable, semver-tagged images to GHCR
 - [ ] Blue/Green or Canary strategy (Argo Rollouts)
-- [ ] Rollback strategy
+- [ ] Rollback strategy - **decision pending** for QA: re-running an earlier CI run
+      (interim, but rebuilds the image) or reverting the tag commit in `todo-gitops`;
+      see the open question in
+      [`ADR-002`](../adr/ADR-002-deployment-promotion-via-gitops-repo.md). Once decided,
+      update `qa-apps.md` and the `todo-gitops` README
 - [ ] (Optional) Evaluate a local CI tool (TeamCity) if actually needed
 
 ## Security & DevSecOps
-- [ ] SAST (SonarQube or Snyk) in CI
-- [ ] Dependency scanning (Dependabot or similar)
-- [ ] Container image vulnerability scanning (e.g. Trivy)
+- [ ] SAST tool in CI
+- [/] Dependency scanning (Dependabot or similar) - configured, awaiting first run
+- [/] Container image vulnerability scanning (Grype in CI) - awaiting first run
 - [ ] Nice to have: try Docker Scout (`docker scout cves`) as a local image check
       alongside Trivy - already covered by the existing Docker Pro plan
 - [ ] Nice to have: if images are ever pushed to AWS ECR (e.g. for EKS), scan
