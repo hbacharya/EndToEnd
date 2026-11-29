@@ -1,10 +1,23 @@
 name: CI
 
+# Runs only for changes that affect the apps or this pipeline. Documentation and
+# infrastructure changes need no build. Keep both path lists identical, and add
+# apps/worker/** once the worker gets a build.
 on:
   pull_request:
     branches: [main]
+    paths:
+      - apps/api/**
+      - apps/ui/**
+      - .github/workflows/ci.yml
+      - .github/scripts/**
   push:
     branches: [main]
+    paths:
+      - apps/api/**
+      - apps/ui/**
+      - .github/workflows/ci.yml
+      - .github/scripts/**
 
 # A newer push to a pull request cancels the older run. Runs on main are never
 # cancelled once started and go one at a time, so QA is promoted in merge order.
