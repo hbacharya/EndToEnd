@@ -83,7 +83,7 @@ Each component has one job.
 | MetalLB | Gives the ingress controller an IP address on the local network |
 | ingress-nginx | Receives requests, ends TLS and routes to the right app |
 | cert-manager | Issues the certificate for `todo-qa.local` |
-| Dependabot | Proposes updates to actions, base images and packages, weekly |
+| Dependabot | Proposes updates to actions, base images and packages (paused for now) |
 
 ## How ArgoCD finds the apps
 
