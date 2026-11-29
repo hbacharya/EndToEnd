@@ -112,8 +112,8 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       session**
 - [/] Kustomize for this project's own app deployment (todo-api/ui/worker) -
       base + QA overlays in `todo-gitops`
-      ([`ADR-002`](../adr/ADR-002-deployment-promotion-via-gitops-repo.md)) for API
-      and UI, not yet verified on the cluster; see
+      ([`ADR-002`](../adr/ADR-002-deployment-promotion-via-gitops-repo.md)); API
+      and UI running in QA, worker does not exist yet; see
       [`qa-apps.md`](../runbooks/qa-apps.md)
 
 ## Kubernetes platform (general)
@@ -140,14 +140,15 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [x] App-of-apps / application manifests (QA) - root `Application` +
       `platform`/`workloads` split - **done this session**; Kafka, Redis and
       OpenSearch still to be added
-- [/] Auto-deploy to QA on CI completion - built, awaiting its first run
+- [x] Auto-deploy to QA on CI completion - verified in QA
 - [ ] Gated manual approval for LIVE promotion
 - [ ] Restrict the `todo-*` Applications with an `AppProject` (namespace and
       resource kinds), since write access to `todo-gitops` controls what ArgoCD
       deploys - revisits ADR-010
 
 ## CI/CD
-- [/] GitHub Actions: build once, deploy many - built, awaiting its first run
+- [/] GitHub Actions: build once, deploy many - working for QA; LIVE promotion
+      still to do
 - [/] Lint, SAST, unit/integration tests, Playwright in CI before publish - lint
       and tests done; SAST and Playwright still to do
 - [ ] Immutable, semver-tagged images to GHCR
@@ -165,7 +166,7 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
       pull requests **paused** until more features are built. Resume by removing
       the `open-pull-requests-limit: 0` lines in `.github/dependabot.yml` and
       the "paused" notes in the build-and-delivery, Docker and GitHub Actions docs
-- [/] Container image vulnerability scanning (Grype in CI) - awaiting first run
+- [x] Container image vulnerability scanning (Grype in CI)
 - [ ] Nice to have: try Docker Scout (`docker scout cves`) as a local image check
       alongside Trivy - already covered by the existing Docker Pro plan
 - [ ] Nice to have: if images are ever pushed to AWS ECR (e.g. for EKS), scan

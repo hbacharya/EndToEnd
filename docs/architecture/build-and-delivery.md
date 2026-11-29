@@ -30,7 +30,8 @@ flowchart LR
 
 ## From code change to running app
 
-Eight steps, of which you do only the first two.
+Eight steps, of which you do only the first two. They apply to changes that affect the
+apps or the pipeline; other changes don't start CI.
 
 1. **You open a pull request.** CI tests the code, then builds and scans both images.
    Nothing is published.
@@ -60,8 +61,8 @@ on `main`.
 
 - **Failure stops the line:** a job starts only if the jobs before it passed.
 - **Both apps move together:** if either image fails, neither is promoted.
-- **Every merge deploys:** any merge to `main`, even a documentation change, builds new
-  images and redeploys both apps.
+- **Only relevant changes run CI:** it starts for changes in `apps/api`, `apps/ui`, the
+  workflow or the promotion script. A change to either app builds and redeploys both.
 - **One run at a time:** runs on `main` never overlap, so an older merge cannot overwrite
   a newer one.
 

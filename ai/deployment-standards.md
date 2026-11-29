@@ -38,7 +38,8 @@ LIVE:
 - Single trunk branch, `main`. See
   `docs/adr/ADR-001-repository-and-branching-strategy.md` for the full rationale.
 - Feature branches merge into `main` via PR. CI (build + unit tests) runs on the
-  feature branch PR and again on `main` after merge.
+  feature branch PR and again on `main` after merge, only for changes that affect the
+  apps or the pipeline; documentation and infrastructure changes build nothing.
 - The `main` merge is also the only place the container image is built: build, test,
   build the image, push it, tagged with the commit SHA/build id.
 - Promotion to QA and LIVE is deployment *state* (which tag is currently deployed per

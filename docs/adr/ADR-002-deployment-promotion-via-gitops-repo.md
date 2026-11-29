@@ -35,10 +35,14 @@ points at those.
 **Ownership.** People edit the manifests. CI writes only the image tag (`newTag`) in an
 overlay.
 
-**QA promotion.** On every merge to `main`, CI builds each image once (as decided in
+**QA promotion.** On a merge to `main`, CI builds each image once (as decided in
 [ADR-001](ADR-001-repository-and-branching-strategy.md)), scans it, pushes it to
 ghcr.io tagged with the commit SHA, then commits that SHA into the QA overlays. ArgoCD
 watches `todo-gitops` and auto-syncs QA from it.
+
+CI runs only when a change touches an app (`apps/api`, `apps/ui`), the workflow or the
+promotion script. Other merges produce no image and leave QA on its current one. A
+change to either app builds both.
 
 **LIVE promotion.** A manually approved job copies the tag already verified in QA into
 the LIVE overlay, provisioning the EKS cluster first if it isn't already running (LIVE
@@ -122,8 +126,8 @@ Negative:
 - [x] Add the CI job that builds and pushes the images on a `main` merge, then writes the
       tag to the QA overlays.
 - [x] Issue the CI deploy key with write access limited to `todo-gitops`.
-- [ ] A merge to `main` builds, pushes and promotes successfully.
-- [ ] `todo-api` and `todo-ui` are Synced and Healthy in QA.
+- [x] A merge to `main` builds, pushes and promotes successfully.
+- [x] `todo-api` and `todo-ui` are Synced and Healthy in QA.
 - [ ] Add the manually approved LIVE promotion job.
 - [ ] Decide the rollback method (see Open Questions).
 - [ ] Document local multi-repo dev/agent setup — clone both repos as siblings and use

@@ -15,6 +15,11 @@ A workflow is a YAML file describing what to run, and its triggers say when.
   in `.disabled` is ignored.
 - The `on:` block lists the triggers. Ours are a pull request to `main` and a push to
   `main`, which includes merges.
+- **Path filters skip irrelevant changes:** a `paths:` list starts the workflow only
+  when a listed file changed. Ours lists the two app folders, the workflow and its
+  scripts, so a documentation change runs nothing.
+- **A skipped workflow reports no result:** if a branch rule ever requires its checks,
+  such a pull request would stay waiting.
 
 ## Job, step and runner
 
