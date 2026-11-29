@@ -1,7 +1,10 @@
+# Version update pull requests are paused while features are being built:
+# "open-pull-requests-limit: 0" stops them. To resume, remove those lines.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
 
@@ -9,11 +12,13 @@ updates:
     directories:
       - /apps/api
       - /apps/ui
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
 
   - package-ecosystem: nuget
     directory: /apps/api
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
     groups:
@@ -22,6 +27,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /apps/ui
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
     groups:

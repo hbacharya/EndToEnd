@@ -161,7 +161,10 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 
 ## Security & DevSecOps
 - [ ] SAST tool in CI
-- [/] Dependency scanning (Dependabot or similar) - configured, awaiting first run
+- [/] Dependency scanning (Dependabot or similar) - configured; version update
+      pull requests **paused** until more features are built. Resume by removing
+      the `open-pull-requests-limit: 0` lines in `.github/dependabot.yml` and
+      the "paused" notes in the build-and-delivery, Docker and GitHub Actions docs
 - [/] Container image vulnerability scanning (Grype in CI) - awaiting first run
 - [ ] Nice to have: try Docker Scout (`docker scout cves`) as a local image check
       alongside Trivy - already covered by the existing Docker Pro plan

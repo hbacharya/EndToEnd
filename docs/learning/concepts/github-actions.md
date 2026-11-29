@@ -74,8 +74,10 @@ Scanning compares what we ship against databases of known security flaws.
 
 Dependabot opens pull requests when newer versions of our dependencies appear.
 
-- Configured in `.github/dependabot.yml` to check weekly: actions, base images, NuGet and
-  npm packages.
+- Configured in `.github/dependabot.yml` for actions, base images, NuGet and npm
+  packages.
+- **Paused for now:** `open-pull-requests-limit: 0` stops the version update pull
+  requests. Removing it resumes the weekly checks.
 - Minor and patch updates for NuGet and npm are grouped into fewer pull requests.
 - Its pull requests run the same checks as yours. You still decide whether to merge.
 

@@ -111,5 +111,5 @@ curl http://localhost:8080/api/todos
 
 A pinned base image never changes on its own, so updates have to be proposed.
 
-- Dependabot is set to check the base images weekly and open a pull request.
+- Dependabot can open pull requests for newer base images. This is paused for now.
 - The UI image also installs the latest Alpine security fixes while it's built.
