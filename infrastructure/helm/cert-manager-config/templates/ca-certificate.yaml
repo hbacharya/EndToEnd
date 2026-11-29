@@ -7,7 +7,11 @@ spec:
   isCA: true
   commonName: {{ .Values.caName }}
   secretName: {{ .Values.caName }}-secret
+  # Long-lived, and the same key on every renewal: each machine that trusts this CA
+  # imports it by hand, and a new key breaks HTTPS there until it is imported again.
+  duration: 87600h # 10 years
   privateKey:
+    rotationPolicy: Never
     algorithm: ECDSA
     size: 256
   issuerRef:
