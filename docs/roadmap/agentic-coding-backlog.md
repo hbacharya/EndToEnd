@@ -163,4 +163,6 @@ mark them done; add new ideas to the big backlog below as they come up.
 
 ## Parking lot
 *(ad-hoc ideas - add here, don't stop to organize)*
--
+- Try LLM wiki tools:
+  - OpenWiki (`langchain-ai/openwiki`, MIT): keeps a wiki of the codebase for agents; edits `AGENTS.md`/`CLAUDE.md` and sends code to a model provider, so decide how it coexists with our hand-written files first
+  - obsidian-llm-wiki: turns Obsidian notes into an AI-maintained wiki; assess only, known from a search listing and not verified

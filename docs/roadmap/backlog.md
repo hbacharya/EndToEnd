@@ -231,6 +231,11 @@ Status legend: `[ ]` not started · `[/]` in progress · `[x]` done
 - [ ] Software design document
 - [ ] C4 context/container diagrams, deployment/data-flow diagrams (Mermaid)
 - [ ] Kafka event sequence diagrams
+- [ ] Try MADR as the ADR template, compared with the current format in `docs/adr/`
+- [ ] Try a docs site generator for the project docs (names from memory, not checked):
+  - MkDocs
+  - Docusaurus
+  - Backstage TechDocs
 
 ## Dependency & version currency (maintenance)
 - [ ] **Periodically refresh the QA golden image against a current Ubuntu
